@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Fait en sorte que la page s'adapte à la largeur d'un téléphone -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Tess Tosello-Lizana</title>
+
+<!-- Polices Google : Poiret One (titres fins) et DM Sans (texte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Poiret+One&display=swap">
+
+<style>
+/* ==========================================================
+   CSS DU PORTFOLIO
+   Le CSS dit au navigateur COMMENT afficher le HTML :
+   couleurs, tailles, espaces, positions, animations.
+   Une règle s'écrit :  sélecteur { propriété: valeur; }
+   Exemple :  .btn { color: white; }  -> tous les éléments
+   qui ont class="btn" auront un texte blanc.
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES (couleurs et polices)
+   On les écrit UNE fois ici, puis on les réutilise partout
+   avec var(--nom). Pour changer une couleur de tout le site,
+   il suffit de la changer ici.
+   ---------------------------------------------------------- */
+:root {
+  --font-titre: 'Poiret One', 'Avenir Next', system-ui, sans-serif;
+  --font-texte: 'DM Sans', system-ui, sans-serif;
+
+  --fond: #faf8ff;          /* fond de la page */
+  --carte: #ffffff;         /* fond des cartes (blanc) */
+  --carte-2: #f3effc;       /* fond au survol */
+  --texte: #1b1a26;         /* couleur du texte */
+  --gris: #5a5870;          /* texte secondaire */
+  --trait: #e4dcf4;         /* bordures fines */
+  --accent: #6a3fd0;        /* violet : boutons, liens, étoiles */
+  --sur-accent: #ffffff;    /* texte posé sur le violet */
+  --accent-doux: #ece4fb;   /* violet très clair : pastilles */
+
+  /* Les 3 couleurs du dégradé de l'accueil */
+  --menthe: #b4f3df;
+  --lilas: #d7c9f2;
+  --rose: #f6a9ef;
+}
+
+
+
+/* ----------------------------------------------------------
+   2. BASE : réglages valables pour toute la page
+   ---------------------------------------------------------- */
+* { box-sizing: border-box; }   /* la largeur d'un élément inclut son padding */
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.6 var(--font-texte);   /* taille / hauteur de ligne / police */
+}
+
+/* On enlève les marges par défaut du navigateur */
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }   /* enlève les puces */
+
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }  /* cadre visible au clavier */
+[hidden] { display: none !important; }     /* un élément "hidden" est vraiment caché */
+
+/* .wrap = la colonne centrale : 1120px max, centrée, avec 16px de marge sur les côtés */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+/* Tous les grands titres utilisent la police fine Poiret One */
+.brand, .hero h1, .view-head h2, .explore h2,
+.cv-id h3, .blk, .theme > h3 {
+  font-family: var(--font-titre);
+  font-weight: 400;
+}
+
+/* Petite étoile à 4 branches (dessinée une fois dans le HTML, réutilisée partout) */
+.spark { width: 1em; height: 1em; flex: none; fill: currentColor; }
+
+/* Petit texte en capitales au-dessus des titres */
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+
+/* Petits textes gris */
+.petit { color: var(--gris); font-size: .93rem; }
+
+
+/* ----------------------------------------------------------
+   3. EN-TÊTE ET MENU
+   ---------------------------------------------------------- */
+/* position: sticky = l'en-tête reste collé en haut quand on fait défiler */
+.top { position: sticky; top: 0; z-index: 20; background: var(--fond); border-bottom: 1px solid var(--trait); }
+
+/* flex = les éléments sont alignés sur une ligne ; wrap = ils passent à la ligne si pas de place */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
+
+.brand { display: flex; align-items: center; gap: 8px; font-size: 1.7rem; line-height: 1; color: var(--texte); text-decoration: none; }
+.brand .spark { color: var(--accent); font-size: 1.1rem; }
+
+/* Sur mobile, le menu passe sous le logo (order:3 + 100% de large) et défile sur le côté */
+.nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.nav ul { display: flex; gap: 2px; }
+.nav a { display: block; white-space: nowrap; padding: 8px 13px; border-radius: 999px; color: var(--gris); text-decoration: none; font-weight: 500; font-size: .92rem; }
+.nav a:hover { background: var(--carte-2); color: var(--texte); }
+/* aria-current="page" est ajouté par le JavaScript sur la page affichée */
+.nav a[aria-current="page"] { background: var(--accent-doux); color: var(--accent); font-weight: 700; }
+
+/* Bouton lune (thème clair / sombre) : un rond de 40px */
+.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--trait); background: var(--carte); color: var(--texte); cursor: pointer; }
+
+
+/* ----------------------------------------------------------
+   4. BOUTONS
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: 999px;          /* 999px = bords totalement arrondis */
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--sur-accent);
+  font: 600 .95rem/1.2 var(--font-texte); text-decoration: none; cursor: pointer;
+  transition: transform .2s;                           /* animation douce au survol */
+}
+.btn:hover { transform: translateY(-2px); }            /* le bouton monte de 2px */
+.btn.ghost { background: transparent; color: var(--texte); border-color: var(--texte); }  /* bouton "vide" */
+
+/* Icônes dessinées en traits (flèche, téléchargement, chevron, lune) */
+.btn svg, .icon-btn svg, .tile svg, .chev {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Boutons "Copier" et "Écrire" de la page Contact */
+.mini { display: inline-flex; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--trait); background: var(--fond); color: var(--texte); font: 600 .85rem var(--font-texte); text-decoration: none; cursor: pointer; }
+.mini:hover { border-color: var(--accent); color: var(--accent); }
+
+
+/* ----------------------------------------------------------
+   5. CARTES : un seul style partagé par tous les "blocs blancs"
+   (tuiles, expériences, TPs, veille, contact, lettre...)
+   Quand on sépare les sélecteurs par des virgules, la règle
+   s'applique à tous. Ça évite de répéter 8 fois le même code.
+   ---------------------------------------------------------- */
+.tile, .job, .item, .method li, .theme, .card, .paper, .cv-id {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 16px;
+}
+.theme, .paper, .cv-id { border-radius: 24px; }   /* les grandes cartes sont plus arrondies */
+
+
+/* ----------------------------------------------------------
+   6. PAGES : une seule est visible à la fois (voir le JavaScript)
+   ---------------------------------------------------------- */
+main { padding-block: 20px 48px; }
+.view { animation: rise .5s both; }     /* chaque page apparaît en glissant vers le haut */
+
+/* Ligne de titre de chaque page : titre à gauche, bouton éventuel à droite */
+.view-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
+.view-head h2 { font-size: clamp(2.5rem, 7vw, 4.2rem); line-height: 1; }   /* clamp(min, idéal, max) = taille qui s'adapte à l'écran */
+.view-head .eyebrow { margin-bottom: 8px; }
+.lead { max-width: 62ch; color: var(--gris); font-size: 1.05rem; margin-bottom: 22px; }
+
+/* Encadré en pointillés (explication en haut des pages TPs, Projets, Veille) */
+.note { display: flex; gap: 12px; max-width: 78ch; margin-bottom: 24px; padding: 14px 18px; border: 1.5px dashed var(--accent); border-radius: 14px; background: var(--accent-doux); font-size: .94rem; }
+.note .spark { color: var(--accent); margin-top: .3em; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }   /* rangée de boutons */
+
+
+/* ----------------------------------------------------------
+   7. ACCUEIL
+   ---------------------------------------------------------- */
+/* Grand bloc avec dégradé menthe -> lilas -> rose */
+.hero {
+  position: relative; overflow: hidden;
+  display: grid; gap: 26px; align-items: center;
+  padding: clamp(22px, 5vw, 72px); border-radius: 28px;
+  background: linear-gradient(155deg, var(--menthe), var(--lilas) 52%, var(--rose));
+}
+.hero .eyebrow { color: var(--texte); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(4.6rem, 14vw, 9.5rem); line-height: .82; }
+.surname { display: block; font-size: clamp(1.5rem, 4.4vw, 3.1rem); letter-spacing: .07em; text-transform: uppercase; line-height: 1.1; margin-top: .28em; }
+.hook { max-width: 26ch; margin: 26px 0 12px; font-size: clamp(1.3rem, 2.5vw, 1.85rem); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.hero .sub { max-width: 52ch; margin-bottom: 24px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 7px 14px; border-radius: 999px; background: var(--carte); border: 1px solid var(--trait); font-size: .88rem; font-weight: 500; }
+.pill .spark { color: var(--accent); }
+
+/* Photo en forme d'arche : border-radius 999px en haut, 28px en bas */
+.portrait { position: relative; order: -1; justify-self: center; width: clamp(150px, 52vw, 260px); }  /* order:-1 = au-dessus du texte sur mobile */
+.portrait img { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border: 5px solid var(--carte); border-radius: 999px 999px 28px 28px; }
+/* Le cadre décalé derrière la photo (créé avec ::before, sans rien ajouter au HTML) */
+.portrait::before { content: ""; position: absolute; inset: -10px 10px 10px -10px; border: 1.5px solid var(--texte); border-radius: 999px 999px 30px 30px; opacity: .55; }
+
+/* Étoiles décoratives qui "scintillent" */
+.star { position: absolute; color: var(--texte); opacity: .85; pointer-events: none; animation: twinkle 5s ease-in-out infinite; }
+.star.s1 { width: 28px; height: 28px; top: 3%; right: 12%; }
+.star.s2 { width: 20px; height: 20px; top: 6%; left: 8%; animation-delay: -2s; }
+
+/* Les 6 tuiles "Explorer le portfolio" : auto-fit = autant de colonnes que la largeur le permet */
+.explore { margin-top: 44px; }
+.explore h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin-bottom: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.tile { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; color: var(--texte); text-decoration: none; transition: transform .2s, border-color .2s; }
+.tile:hover { transform: translateY(-3px); border-color: var(--accent); }
+.tile strong { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.05rem; }
+.tile svg { color: var(--accent); }
+.tile span { color: var(--gris); font-size: .93rem; }
+
+
+/* ----------------------------------------------------------
+   8. CV
+   ---------------------------------------------------------- */
+/* Carte d'identité en haut : photo + nom + coordonnées */
+.cv-id { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 20px; margin-bottom: 32px; }
+.cv-id img { width: 110px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%; border-radius: 999px 999px 16px 16px; }
+.cv-id h3 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.cv-id .role { font-weight: 600; margin: 8px 0 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--gris); font-size: .93rem; }
+.facts li { display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; }
+.facts .spark { color: var(--accent); font-size: .75rem; }
+
+/* 1 colonne sur mobile (2 colonnes sur ordinateur, voir la fin du CSS) */
+.cv-grid { display: grid; gap: 36px 56px; }
+.stack { display: grid; gap: 36px; align-content: start; }
+
+/* Titres de section du CV : étoile + titre + trait fin qui prolonge */
+.blk { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: clamp(1.8rem, 3.4vw, 2.3rem); line-height: 1.1; }
+.blk .spark { color: var(--accent); font-size: 1.3rem; }
+.blk::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+
+/* Frise des formations : une ligne verticale (::before du <ol>)
+   et une étoile devant chaque date (::before de chaque <li>) */
+.tl { position: relative; display: grid; gap: 24px; padding-left: 26px; }
+.tl::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1.5px; background: var(--texte); opacity: .55; transform-origin: top; animation: grow 1.1s .2s both; }
+.tl li { position: relative; }
+.tl li::before { content: ""; position: absolute; left: -26px; top: 7px; width: 11px; height: 11px; background: var(--accent);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }   /* découpe le carré en étoile */
+.tl time { font-size: .82rem; font-weight: 600; letter-spacing: .08em; color: var(--gris); }
+.tl h4 { font-size: 1.05rem; line-height: 1.35; margin: 2px 0; }
+.tl p { color: var(--gris); font-size: .95rem; }
+.badge { margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: var(--accent-doux); color: var(--accent); font-size: .75rem; font-weight: 700; }
+
+/* Cartes d'expériences */
+.job { padding: 18px 20px; }
+.job + .job { margin-top: 12px; }            /* espace entre deux cartes qui se suivent */
+.job h4 { font-size: 1.05rem; line-height: 1.35; }
+.job .when { font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: var(--gris); margin: 2px 0 8px; }
+
+/* Listes à puces rondes (utilisées dans le CV et la veille) */
+.dots li { position: relative; padding-left: 18px; font-size: .96rem; }
+.dots li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Compétences : pastilles qui apparaissent l'une après l'autre (--i = ordre, défini dans le HTML) */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--accent-doux); font-weight: 600; font-size: .95rem; animation: rise .5s both; animation-delay: calc(.3s + var(--i, 0) * 90ms); }
+.chips .spark { color: var(--accent); font-size: .8rem; }
+
+/* Loisirs */
+.plain { display: grid; gap: 6px; }
+.plain li { display: flex; align-items: baseline; gap: 10px; }
+.plain .spark { color: var(--accent); font-size: .7rem; }
+
+/* Animation d'apparition des cartes : chacune est décalée grâce à --i */
+.rise { animation: rise .6s both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+
+/* ----------------------------------------------------------
+   9. LETTRE DE MOTIVATION
+   ---------------------------------------------------------- */
+/* Onglets Français / English */
+.tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--trait); border-radius: 999px; background: var(--carte); }
+.tabs button { border: 0; background: transparent; color: var(--gris); font: 600 .92rem var(--font-texte); padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--sur-accent); }   /* onglet actif */
+
+/* La "feuille de papier" */
+.paper { max-width: 780px; padding: clamp(22px, 4vw, 44px); }
+.paper header { margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1.5px solid var(--accent); }
+.paper header strong { display: block; font-size: 1.3rem; }
+.paper header span { color: var(--gris); font-size: .92rem; overflow-wrap: anywhere; }
+.paper .date { margin-bottom: 18px; text-align: right; color: var(--gris); font-size: .93rem; }
+.paper .subject { margin-bottom: 16px; font-weight: 700; }
+.paper p + p { margin-top: 14px; }          /* espace entre deux paragraphes */
+.paper .signoff { margin-top: 20px; font-weight: 700; }
+.paper-actions { margin-top: 22px; }
+
+
+/* ----------------------------------------------------------
+   10. TPs ET PROJETS : cartes dépliables (<details>)
+   ---------------------------------------------------------- */
+.list { display: grid; gap: 12px; }
+.item { overflow: hidden; }
+/* summary = la ligne toujours visible, sur laquelle on clique */
+.item summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; padding: 16px 22px; cursor: pointer; list-style: none; }
+.item summary::-webkit-details-marker { display: none; }   /* cache la flèche par défaut du navigateur */
+.item summary h3 { font-size: 1.1rem; line-height: 1.35; }
+.chev { color: var(--accent); transition: transform .25s; }
+.item[open] .chev { transform: rotate(180deg); }           /* la flèche se retourne quand la carte est ouverte */
+
+.tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--trait); color: var(--gris); font-size: .78rem; font-weight: 600; }
+.tag.hl { background: var(--accent-doux); border-color: transparent; color: var(--accent); }
+
+.item .body { display: grid; gap: 18px; padding: 4px 22px 22px; }
+.item h4, .theme h4 { margin-bottom: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+
+/* Étapes numérotées : le compteur CSS écrit 1, 2, 3... dans un rond */
+.steps { counter-reset: etape; display: grid; gap: 8px; }
+.steps li { counter-increment: etape; position: relative; padding-left: 36px; }
+.steps li::before { content: counter(etape); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-doux); color: var(--accent); font-size: .8rem; font-weight: 700; }
+
+
+/* ----------------------------------------------------------
+   11. VEILLE
+   ---------------------------------------------------------- */
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-bottom: 40px; }
+.method li { padding: 16px 18px; }
+.method b { display: block; margin-bottom: 2px; }
+.method span { color: var(--gris); font-size: .92rem; }
+
+.theme { padding: clamp(20px, 3.5vw, 32px); }
+.theme + .theme { margin-top: 20px; }
+.theme > h3 { margin-bottom: 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; }
+.theme .why { max-width: 70ch; margin-bottom: 22px; color: var(--gris); }
+.theme .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; }
+.analyse { margin-top: 22px; max-width: 68ch; }
+.src a { overflow-wrap: anywhere; }
+
+
+/* ----------------------------------------------------------
+   12. CONTACT
+   ---------------------------------------------------------- */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-bottom: 28px; }
+.card { display: grid; gap: 6px; align-content: start; padding: 22px; border-radius: 18px; }
+.card .label { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.card .value { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; }
+.card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+
+/* ----------------------------------------------------------
+   13. PIED DE PAGE ET MESSAGE "Copié"
+   ---------------------------------------------------------- */
+footer { padding-block: 22px 28px; border-top: 1px solid var(--trait); color: var(--gris); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* Petite bulle en bas de l'écran ; la classe .on (ajoutée par le JavaScript) la rend visible */
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 20px); max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--texte); color: var(--fond); font-weight: 600; font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 40; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* ----------------------------------------------------------
+   14. ANIMATIONS (@keyframes = "de l'état A à l'état B")
+   ---------------------------------------------------------- */
+@keyframes rise    { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }   /* apparaît en montant */
+@keyframes grow    { from { transform: scaleY(0); } to { transform: scaleY(1); } }                              /* la frise se dessine de haut en bas */
+
+/* Si la personne a désactivé les animations dans son système, on les coupe */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* ----------------------------------------------------------
+   15. GRAND ÉCRAN (ordinateur) : à partir de 860px de large
+   Tout ce qui est ici ne s'applique QUE sur grand écran.
+   Le CSS au-dessus est écrit pour le mobile : c'est la méthode
+   "mobile d'abord".
+   ---------------------------------------------------------- */
+@media (min-width: 860px) {
+  .nav { order: 0; width: auto; }                                     /* le menu revient sur la ligne du logo */
+  .hero { grid-template-columns: 1.35fr .9fr; gap: 32px 48px; }       /* texte à gauche, photo à droite */
+  .portrait { order: 0; width: min(100%, 340px); }
+  .portrait img { aspect-ratio: 4 / 5.4; }
+  .star.s1 { width: 34px; height: 34px; top: 7%; right: 46%; }
+  .star.s2 { top: auto; left: auto; bottom: 12%; right: 6%; }
+  .cv-grid { grid-template-columns: 1fr 1.1fr; }                      /* CV sur 2 colonnes */
+}
+</style>
+</head>
+
+<body>
+
+<!-- Étoile à 4 branches dessinée UNE fois ; on la réutilise avec <use href="#spark"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c.7 7 5 11.3 12 12-7 .7-11.3 5-12 12-.7-7-5-11.3-12-12C7 11.3 11.3 7 12 0z"/></symbol>
+</svg>
+
+<!-- ================= EN-TÊTE : logo, menu, bouton thème ================= -->
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#accueil" aria-label="Accueil"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Tess T.-L.</a>
+    <!-- Chaque lien pointe vers un id de page (#cv, #tps...). Le JavaScript affiche la bonne page. -->
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#lettre">Lettre de motivation</a></li>
+        <li><a href="#tps">TPs</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= PAGE 1 : ACCUEIL ================= -->
+  <section class="view" id="accueil" hidden aria-label="Accueil">
+    <div class="hero">
+      <!-- Étoiles décoratives -->
+      <svg class="star s1 spark" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="star s2 spark" aria-hidden="true"><use href="#spark"/></svg>
+      <div>
+        <p class="eyebrow">Portfolio · BTS SIO · Amiens</p>
+        <h1>Tess <span class="surname">Tosello-Lizana</span></h1>
+        <!-- La phrase d'accroche -->
+        <p class="hook">L’informatique, pensée pour les gens qui s’en servent.</p>
+        <p class="sub">Étudiante en BTS SIO et formée à la relation client, je mets le code au service des utilisateurs. Entrez, je vous montre comment je travaille.</p>
+        <div class="cta">
+          <a class="btn" href="#cv">Découvrir mon parcours</a>
+          <a class="btn ghost" href="#contact">Me contacter</a>
+        </div>
+        <p class="pill"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Stage recherché du 31 mai au 30 juin 2027</p>
+      </div>
+      <div class="portrait">
+        <img src="assets/photo.jpg" alt="Portrait de Tess Tosello-Lizana" width="410" height="615">
+      </div>
+    </div>
+
+    <!-- Tuiles de navigation vers les autres pages -->
+    <div class="explore">
+      <h2>Explorer le portfolio</h2>
+      <div class="tiles">
+        <a class="tile" href="#cv"><strong>CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Formations, expériences et compétences, avec téléchargement en PDF.</span></a>
+        <a class="tile" href="#lettre"><strong>Lettre de motivation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Pour un stage en informatique, en français et en anglais.</span></a>
+        <a class="tile" href="#tps"><strong>TPs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Mes travaux pratiques, avec ma contribution étape par étape.</span></a>
+        <a class="tile" href="#projets"><strong>Projets <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Ce que j’ai réalisé, mon rôle et chaque étape.</span></a>
+        <a class="tile" href="#veille"><strong>Veille <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Deux thèmes suivis, les résultats et mon analyse.</span></a>
+        <a class="tile" href="#contact"><strong>Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong><span>Mes coordonnées pour m’écrire ou m’appeler.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 2 : CV ================= -->
+  <section class="view" id="cv" hidden aria-label="CV">
+    <div class="view-head">
+      <div><p class="eyebrow">Curriculum vitae</p><h2>Mon parcours</h2></div>
+      <!-- data-pdf : nom du fichier proposé au téléchargement (utilisé par le JavaScript) -->
+      <a class="btn" href="assets/CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger mon CV (PDF)
+      </a>
+    </div>
+
+    <!-- Carte d'identité : photo + coordonnées -->
+    <div class="cv-id rise">
+      <img src="assets/photo.jpg" alt="" width="112" height="150">
+      <div>
+        <h3>Tess Tosello-Lizana</h3>
+        <p class="role">Stage en informatique du 31 mai au 30 juin 2027</p>
+        <ul class="facts">
+          <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>18 ans</li>
+          <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Longueau</li>
+          <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>06 51 46 23 92</li>
+          <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>tosellolizanatess@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cv-grid">
+      <!-- Colonne de gauche : formations -->
+      <div class="stack">
+        <div>
+          <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Formations</h3>
+          <!-- style="--i:1" : numéro d'ordre qui décale l'animation de chaque élément -->
+          <ol class="tl">
+            <li class="rise" style="--i:1">
+              <time>2026 – 2028</time>
+              <h4>BTS SIO <span class="badge">1re année en cours</span></h4>
+              <p>Services informatiques aux organisations<br>Lycée Saint-Rémi, Amiens</p>
+            </li>
+            <li class="rise" style="--i:2">
+              <time>2025 – 2027</time>
+              <h4>BTS NDRC <span class="badge">2e année en cours</span></h4>
+              <p>Négociation et digitalisation de la relation client<br>CNED</p>
+            </li>
+            <li class="rise" style="--i:3">
+              <time>2023 – 2025</time>
+              <h4>Baccalauréat STI2D</h4>
+              <p>Lycée Ferdinand Buisson, Voiron</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Formations en ligne</h3>
+          <div class="job rise" style="--i:4">
+            <h4>OpenClassrooms</h4>
+            <p class="when">Parcours en ligne</p>
+            <p>Créez votre site web avec HTML5 et CSS3</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne de droite : expériences, compétences, loisirs -->
+      <div class="stack">
+        <div>
+          <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Expériences</h3>
+          <div class="job rise" style="--i:2">
+            <h4>Stage chez Ambelys</h4>
+            <p class="when">2 mois · 1er mai au 30 juin 2026</p>
+            <ul class="dots"><li>Gestion de la relation client</li><li>Organisation et gestion des actions commerciales</li></ul>
+          </div>
+          <div class="job rise" style="--i:3">
+            <h4>Baby-sitting</h4>
+            <p class="when">2020 – 2025</p>
+            <ul class="dots"><li>Enfants de 3 mois à 10 ans</li><li>De jour comme de nuit</li></ul>
+          </div>
+          <div class="job rise" style="--i:4">
+            <h4>Membre du conseil de vie lycéenne</h4>
+            <p class="when">Lycée</p>
+            <ul class="dots"><li>Création et publication de contenu sur les réseaux</li><li>Organisation d’événements</li><li>Gestion des budgets</li></ul>
+          </div>
+        </div>
+        <div>
+          <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Compétences</h3>
+          <ul class="chips">
+            <li style="--i:1"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Programmation</li>
+            <li style="--i:2"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Travail d’équipe</li>
+            <li style="--i:3"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Développement</li>
+            <li style="--i:4"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Organisation</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Loisirs</h3>
+          <ul class="plain">
+            <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Lecture (Harry Potter)</li>
+            <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Activités créatives : perles, bracelets, scrapbooking</li>
+            <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Politique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 3 : LETTRE DE MOTIVATION ================= -->
+  <section class="view" id="lettre" hidden aria-label="Lettre de motivation">
+    <div class="view-head">
+      <div><p class="eyebrow">Recherche de stage</p><h2>Lettre de motivation</h2></div>
+    </div>
+
+    <!-- Les deux onglets : le JavaScript affiche la lettre correspondante -->
+    <div class="tabs" role="tablist" aria-label="Langue de la lettre">
+      <button role="tab" id="tab-fr" aria-selected="true" aria-controls="panel-fr" type="button">Français</button>
+      <button role="tab" id="tab-en" aria-selected="false" aria-controls="panel-en" type="button" tabindex="-1">English</button>
+    </div>
+
+    <!-- Lettre en français -->
+    <article class="paper" role="tabpanel" id="panel-fr" aria-labelledby="tab-fr" lang="fr">
+      <header><strong>Tess Tosello-Lizana</strong><span>Longueau · 06 51 46 23 92 · tosellolizanatess@gmail.com</span></header>
+      <p class="date">Longueau, le 10 novembre 2026</p>
+      <p class="subject">Objet : candidature pour un stage en informatique, du 31 mai au 30 juin 2027</p>
+      <p>Madame, Monsieur,</p>
+      <p>Étudiante en première année de BTS Services informatiques aux organisations (SIO) au lycée Saint-Rémi d’Amiens, je recherche un stage en informatique du 31 mai au 30 juin 2027. Je vous propose de rejoindre votre équipe pendant un mois pour découvrir le métier en situation réelle.</p>
+      <p>Mon parcours associe l’informatique et la relation client. Après un baccalauréat STI2D au lycée Ferdinand Buisson de Voiron, je prépare à distance, avec le CNED, un BTS Négociation et digitalisation de la relation client, en parallèle de mon BTS SIO. En dehors des cours, j’ai suivi la formation « Créez votre site web avec HTML5 et CSS3 » d’OpenClassrooms et j’ai conçu mon portfolio en ligne, où vous retrouverez mon CV, mes travaux pratiques et mes projets.</p>
+      <p>Mon stage de deux mois chez Ambelys m’a appris à gérer la relation client et à organiser des actions commerciales. Au conseil de vie lycéenne, j’ai créé et publié du contenu sur les réseaux, organisé des événements et participé à la gestion des budgets. Ces expériences m’ont donné le sens de l’écoute, de l’organisation et du travail en équipe, des qualités utiles pour comprendre les besoins des utilisateurs et y répondre par des solutions informatiques adaptées.</p>
+      <p>Je souhaite mettre ces qualités au service de votre entreprise et progresser auprès de professionnels, notamment en programmation et en développement. Je m’engage à être rigoureuse, curieuse et investie dans les missions que vous me confierez.</p>
+      <p>Je reste à votre disposition pour un entretien afin de vous exposer ma motivation. Dans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</p>
+      <p class="signoff">Tess Tosello-Lizana</p>
+      <div class="paper-actions">
+        <a class="btn" href="assets/Lettre-motivation-FR.pdf" target="_blank" rel="noopener" data-pdf="Lettre-motivation-FR.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger la lettre (PDF)
+        </a>
+      </div>
+    </article>
+
+    <!-- Lettre en anglais  -->
+    <article class="paper" role="tabpanel" id="panel-en" aria-labelledby="tab-en" lang="en" hidden>
+      <header><strong>Tess Tosello-Lizana</strong><span>Longueau, France · +33 6 51 46 23 92 · tosellolizanatess@gmail.com</span></header>
+      <p class="date">Longueau, France, 10 November 2026</p>
+      <p class="subject">Subject: application for an IT internship, 31 May to 30 June 2027</p>
+      <p>Dear Sir or Madam,</p>
+      <p>I am a first-year student in the BTS SIO (IT Services for Organisations) at Lycée Saint-Rémi in Amiens, France, and I am looking for an IT internship from 31 May to 30 June 2027. I would be glad to join your team for a month and learn the profession in a real working environment.</p>
+      <p>My background combines IT and customer relations. After a STI2D technological baccalaureate at Lycée Ferdinand Buisson in Voiron, I am preparing a BTS in Sales Negotiation and Digitalisation of Customer Relations by distance learning (CNED), alongside my BTS SIO. Outside class, I completed the OpenClassrooms course “Create your website with HTML5 and CSS3” and designed my online portfolio, where you can find my CV, practical assignments and projects.</p>
+      <p>During a two-month internship at Ambelys, I handled customer relations and organised sales actions. As a member of my school’s student life council, I created and published social media content, organised events and helped manage budgets. These experiences developed my listening skills, organisation and teamwork, which help me understand users’ needs and respond with suitable IT solutions.</p>
+      <p>I would like to put these qualities at your company’s service and keep learning from professionals, especially in programming and development. I will bring rigour, curiosity and commitment to the tasks you entrust to me.</p>
+      <p>I remain available for an interview to explain my motivation in person. Thank you for your time and consideration.</p>
+      <p>Yours faithfully,</p>
+      <p class="signoff">Tess Tosello-Lizana</p>
+      <div class="paper-actions">
+        <a class="btn" href="assets/Cover-letter-EN.pdf" target="_blank" rel="noopener" data-pdf="Cover-letter-EN.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the letter (PDF)
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= PAGE 4 : TPs ================= -->
+  <section class="view" id="tps" hidden aria-label="Travaux pratiques">
+    <div class="view-head">
+      <div><p class="eyebrow">BTS SIO · 1re année</p><h2>Travaux pratiques</h2></div>
+    </div>
+
+    <p class="note"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg><span> Pour chaque TP : l’objectif est de montrer ce que j’ai fait moi-même étape par étape, et ce que j’en retiens. Les TP de 2e année seront ajoutés au fil de la formation.</span></p>
+
+    <!-- <details> = bloc qui se déplie au clic -->
+    <div class="list">
+      <details class="item" open>
+        <summary>
+          <h3>Installer et configurer des postes Windows et Linux en machines virtuelles</h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="tags"><span class="tag hl">1re année</span><span class="tag">VirtualBox</span><span class="tag">Windows</span><span class="tag">Debian</span></div>
+        </summary>
+        <div class="body">
+          <div><h4>Objectif</h4><p>Déployer deux postes de travail virtuels et les configurer comme dans une petite entreprise.</p></div>
+          <div><h4>Ma contribution, étape par étape</h4>
+            <ol class="steps">
+              <li>Créer les machines virtuelles : mémoire, disque et carte réseau en mode pont.</li>
+              <li>Installer Windows à partir des images ISO.</li>
+              <li>Régler le nom de la machine, les comptes utilisateurs et les mises à jour.</li>
+              <li>Vérifier la communication entre les deux postes avec la commande ping.</li>
+              <li>Rédiger la procédure d’installation avec des captures d’écran.</li>
+            </ol>
+          </div>
+          <div><h4>Ce que j’en retiens</h4><p>Deux postes opérationnels et une documentation que quelqu’un d’autre peut suivre sans mon aide.</p></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary>
+          <h3>Concevoir un plan d’adressage IP et un réseau local</h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="tags"><span class="tag hl">1re année</span><span class="tag">Cisco Packet Tracer</span><span class="tag">Adressage IPv4</span><span class="tag">DHCP</span></div>
+        </summary>
+        <div class="body">
+          <div><h4>Objectif</h4><p>Relier plusieurs services d’une entreprise fictive avec un plan d’adressage clair et testé.</p></div>
+          <div><h4>Ma contribution, étape par étape</h4>
+            <ol class="steps">
+              <li>Relever les besoins : nombre de postes par service.</li>
+              <li>Découper le réseau en sous-réseaux et calculer les plages d’adresses.</li>
+              <li>Construire la maquette dans Packet Tracer avec routeur et commutateurs.</li>
+              <li>Configurer les interfaces et activer le service DHCP.</li>
+              <li>Tester les liaisons entre services et corriger les erreurs d’adressage.</li>
+            </ol>
+          </div>
+          <div><h4>Ce que j’en retiens</h4><p>Un schéma réseau lisible et un tableau d’adressage que je peux réutiliser.</p></div>
+        </div>
+      </details>
+
+      <!-- Les blocs "A suivre" ci-dessous sont des modèles à compléter -->
+      <details class="item">
+        <summary>
+          <h3>A Suivre </h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <!--<div class="tags"><span class="tag hl">1re année</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">GPO</span></div>-->
+        </summary>
+        <div class="body">
+          <div><h4>Objectif</h4><p>...</p></div>
+          <div><h4>Ma contribution, étape par étape</h4>
+            <!--<ol class="steps">
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+            </ol>-->
+          </div>
+          <div><h4>Ce que j’en retiens</h4><p>A compléter</p></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary>
+          <h3>A suivre </h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <!--<div class="tags"><span class="tag hl">1re année</span><span class="tag">MySQL</span><span class="tag">MCD / MLD</span><span class="tag">SQL</span></div>-->
+        </summary>
+        <div class="body">
+          <div><h4>Objectif</h4><p>...</p></div>
+          <div><h4>Ma contribution, étape par étape</h4>
+            <!--  <ol class="steps">
+              <li>A compléter.</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+            </ol>-->
+          </div>
+          <div><h4>Ce que j’en retiens</h4><p>A compléter</p></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary>
+          <h3>A suivre </h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <!--<div class="tags"><span class="tag hl">1re année</span><span class="tag">GLPI</span><span class="tag">Support utilisateurs</span></div>-->
+        </summary>
+        <div class="body">
+          <div><h4>Objectif</h4><p>...</p></div>
+          <div><h4>Ma contribution, étape par étape</h4>
+            <!--<ol class="steps">
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+            </ol>-->
+          </div>
+          <div><h4>Ce que j’en retiens</h4><p>A compléter</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 5 : PROJETS ================= -->
+  <section class="view" id="projets" hidden aria-label="Projets">
+    <div class="view-head">
+      <div><p class="eyebrow">Réalisations</p><h2>Projets</h2></div>
+    </div>
+
+    <p class="note"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg><span>Pour chaque projet : je présente le contexte, mon rôle et ce que j’ai fait à chaque étape.</span></p>
+
+    <div class="list">
+      <details class="item" open>
+        <summary>
+          <h3>Mon portfolio en ligne</h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <div class="tags"><span class="tag hl">Projet personnel</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+        </summary>
+        <div class="body">
+          <div class="cols">
+            <div><h4>Contexte</h4><p>Présenter mon parcours, mes travaux et ma recherche de stage aux enseignants et aux recruteurs, au même endroit.</p></div>
+            <div><h4>Mon rôle</h4><p>Conception, rédaction des contenus et développement du site, seule.</p></div>
+          </div>
+          <div><h4>Étapes</h4>
+            <ol class="steps">
+              <li>Définir les sept rubriques et leur ordre de lecture.</li>
+              <li>Choisir une identité visuelle : couleurs, étoiles et forme en arche repris de mon CV.</li>
+              <li>Transformer mon CV PDF en page HTML animée en CSS.</li>
+              <li>Rédiger les lettres de motivation en français et en anglais, puis les exporter en PDF.</li>
+              <li>Rendre le site lisible sur mobile et proposer un thème clair et un thème sombre.</li>
+              <li>Tester les liens et les téléchargements avant la mise en ligne.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary>
+          <h3>A suivre</h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <!-- <div class="tags"><span class="tag hl">Parcours OpenClassrooms</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Flexbox</span></div>-->
+        </summary>
+        <div class="body">
+          <div class="cols">
+            <div><h4>Contexte</h4><p>A compléter</p></div>
+            <div><h4>Mon rôle</h4><p>A compléter</p></div>
+          </div>
+          <div><h4>Étapes</h4>
+            <!--<ol class="steps">
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+            </ol>-->
+          </div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary>
+          <h3>A suivre</h3>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <!-- <div class="tags"><span class="tag hl">Parcours OpenClassrooms</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Flexbox</span></div>-->
+        </summary>
+        <div class="body">
+          <div class="cols">
+            <div><h4>Contexte</h4><p>A compléter</p></div>
+            <div><h4>Mon rôle</h4><p>A compléter</p></div>
+          </div>
+          <div><h4>Étapes</h4>
+            <!--<ol class="steps">
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+              <li>A compléter</li>
+            </ol>-->
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= PAGE 6 : VEILLE ================= -->
+  <section class="view" id="veille" hidden aria-label="Veille technologique">
+    <div class="view-head">
+      <div><p class="eyebrow">Veille technologique</p><h2>Rester à jour</h2></div>
+    </div>
+
+    <p class="note"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg><span>Je suis deux thèmes en parallèle. Voici ma méthode, puis ce que j’en ai retenu pour chacun.</span></p>
+
+    <!-- Thème 1 -->
+    <article class="theme">
+      <h3>A suivre</h3>
+      <p class="why">A compléter</p>
+      <div class="grid">
+        <div>
+          <h4>Résultats obtenus</h4>
+          <ul class="dots">
+            <li>A compléter</li>
+            <li>A compléter</li>
+            <li>A compléter</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sources suivies</h4>
+          <ul class="dots src">
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+          </ul>
+        </div>
+      </div>
+      <div class="analyse"><h4>Mon analyse</h4>
+        <p>A compléter</p>
+      </div>
+    </article>
+
+    <!-- Thème 2 -->
+    <article class="theme">
+      <h3>A suivre</h3>
+      <p class="why">A compléter</p>
+      <div class="grid">
+        <div>
+          <h4>Résultats obtenus</h4>
+          <ul class="dots">
+            <li>A compléter</li>
+            <li>A compléter</li>
+            <li>A compléter</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sources suivies</h4>
+          <ul class="dots src">
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+          </ul>
+        </div>
+      </div>
+      <div class="analyse"><h4>Mon analyse</h4>
+        <p>A compléter</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= PAGE 7 : CONTACT ================= -->
+  <section class="view" id="contact" hidden aria-label="Contact">
+    <div class="view-head">
+      <div><p class="eyebrow">Parlons-en</p><h2>Me contacter</h2></div>
+    </div>
+    <p class="lead">Je cherche un stage en informatique du 31 mai au 25 juin 2027. Écrivez-moi ou appelez-moi, je serai ravie d’en discuter.</p>
+
+    <div class="contact">
+      <div class="card rise" style="--i:1">
+        <span class="label">E-mail</span>
+        <span class="value" id="v-mail">tosellolizanatess@gmail.com</span>
+        <div class="row">
+          <!-- data-copy : id de l'élément dont le JavaScript copie le texte -->
+          <button class="mini" type="button" data-copy="v-mail">Copier</button>
+          <a class="mini" href="mailto:tosellolizanatess@gmail.com">Écrire un e-mail</a>
+        </div>
+      </div>
+      <div class="card rise" style="--i:2">
+        <span class="label">Téléphone</span>
+        <span class="value" id="v-tel">06 51 46 23 92</span>
+        <div class="row">
+          <button class="mini" type="button" data-copy="v-tel">Copier</button>
+          <a class="mini" href="tel:+33651462392">Appeler</a>
+        </div>
+      </div>
+      <div class="card rise" style="--i:3">
+        <span class="label">Localisation</span>
+        <span class="value">Longueau, près d’Amiens</span>
+        <p class="petit">BTS SIO au lycée Saint-Rémi, Amiens.</p>
+      </div>
+      <div class="card rise" style="--i:4">
+        <span class="label">Disponibilité</span>
+        <span class="value">31 mai – 25 juin 2027</span>
+        <p class="petit">Stage en informatique d’un mois.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="assets/CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger mon CV (PDF)
+      </a>
+      <a class="btn ghost" href="#lettre">Lire ma lettre de motivation</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= PIED DE PAGE ================= -->
+<footer>
+  <div class="wrap"><span>© 2026 Tess Tosello-Lizana · Portfolio BTS SIO</span><span>Lycée Saint-Rémi, Amiens</span></div>
+</footer>
+
+<!-- Bulle de message (« Copié ») pilotée par le JavaScript -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+
+(function () {
+
+  /* On récupère les éléments de la page dont on a besoin */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.view'));   // les 7 sections
+  var liens = Array.prototype.slice.call(document.querySelectorAll('.nav a'));  // les liens du menu
+  var toastEl = document.getElementById('toast');                                // la bulle de message
+  var toastTimer;
+
+  /* Affiche la bulle pendant 2,2 secondes quand on appuit sur copier dans contact, puis la cache  */
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('on');                       // .on la rend visible (voir le CSS)
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
+  }
+
+
+  /* ----- 1. NAVIGATION ENTRE LES PAGES -----
+     Quand on clique sur un lien comme href="#cv", l'adresse devient ...#cv.
+     On lit cette partie (location.hash), on affiche la section qui a
+     cet id et on cache toutes les autres. */
+  function afficherPage() {
+    var id = (location.hash || '#accueil').slice(1);                 // "#cv" devient "cv"
+    if (!pages.some(function (p) { return p.id === id; })) id = 'accueil';   // id inconnu : accueil
+
+    pages.forEach(function (p) { p.hidden = (p.id !== id); });       // cache toutes sauf la bonne
+    liens.forEach(function (a) {                                      // met en couleur le lien actif
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);                                            // remonte en haut de la page
+  }
+  window.addEventListener('hashchange', afficherPage);   // se relance à chaque changement de lien
+  afficherPage();                                         // et une fois au chargement
+
+
+  
+
+
+  /* ----- 3. ONGLETS FRANÇAIS / ENGLISH -----
+     Cliquer sur un onglet : il devient "sélectionné",
+     la lettre s'affiche, l'autre est cachée . */
+  var onglets = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function choisirOnglet(onglet) {
+    onglets.forEach(function (b) {
+      var actif = (b === onglet);
+      b.setAttribute('aria-selected', actif ? 'true' : 'false');
+      b.tabIndex = actif ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !actif;
+    });
+  }
+  onglets.forEach(function (b, i) {
+    b.addEventListener('click', function () { choisirOnglet(b); });
+    b.addEventListener('keydown', function (e) {        // flèches gauche/droite au clavier
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var voisin = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length];
+        choisirOnglet(voisin);
+        voisin.focus();
+      }
+    });
+  });
+
+
+
+
+  /* ----- 5. BOUTONS "COPIER" (page Contact) ----- */
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      var texte = el.textContent.trim();
+
+      function selectionner() {
+        try {
+          var zone = document.createRange(); zone.selectNodeContents(el);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(zone);
+          toast('Texte sélectionné, copiez-le');
+        } catch (e) {}
+      }
+      try {
+        navigator.clipboard.writeText(texte).then(function () { toast('Copié'); }, selectionner);
+      } catch (e) { selectionner(); }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

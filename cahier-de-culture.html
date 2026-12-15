@@ -1,0 +1,1173 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cahier de culture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Playwrite+FR+Trad:wght@100..400&display=swap">
+<style>
+/* Concept : une feuille de cahier d'écolier. Marge rouge, quadrillage Seyès dans les zones d'écriture, encre bleu nuit. */
+:root {
+  --sheet: #EEF1FA;
+  --paper: #FBFCFF;
+  --ink: #18214A;
+  --ink-2: #4E5985;
+  --rule: #D4DBF1;
+  --grid: #E1E7F7;
+  --grid-strong: #BCC8EC;
+  --margin: #E0475F;
+  --accent: #2D4BD0;
+  --accent-ink: #FFFFFF;
+  --ok: #1E8A5B;
+  --warn: #A9660C;
+  --shadow: rgba(24, 33, 74, 0.28);
+  --font-hand: "Playwrite FR Trad", "Segoe Print", "Bradley Hand", cursive;
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --m: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sheet: #0C1126;
+    --paper: #141B38;
+    --ink: #E7ECFF;
+    --ink-2: #9AA6D6;
+    --rule: #27315F;
+    --grid: #1C2650;
+    --grid-strong: #2F3C7C;
+    --margin: #FF7D91;
+    --accent: #9DB1FF;
+    --accent-ink: #0C1126;
+    --ok: #5FD3A0;
+    --warn: #E8B75E;
+    --shadow: rgba(0, 0, 0, 0.65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sheet: #0C1126;
+  --paper: #141B38;
+  --ink: #E7ECFF;
+  --ink-2: #9AA6D6;
+  --rule: #27315F;
+  --grid: #1C2650;
+  --grid-strong: #2F3C7C;
+  --margin: #FF7D91;
+  --accent: #9DB1FF;
+  --accent-ink: #0C1126;
+  --ok: #5FD3A0;
+  --warn: #E8B75E;
+  --shadow: rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body {
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--font-ui);
+  padding-block: 16px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--sheet);
+  z-index: 10;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 28px;
+}
+
+/* En-tête */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding-block: 4px 8px;
+}
+.brand {
+  font-family: var(--font-hand);
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.status i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+}
+.status[data-state="saving"] i { background: var(--warn); }
+.status[data-state="local"] i,
+.status[data-state="slow"] i { background: var(--ink-2); }
+.status[data-state="error"] i { background: var(--margin); }
+.search {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.search input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 10px 12px;
+}
+.search input::placeholder { color: var(--ink-2); opacity: 0.75; }
+
+/* Menu des chapitres (hamburger) */
+.menu-btn {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.menu-btn span { display: block; width: 18px; height: 2px; background: var(--ink); }
+.menu-btn:hover { border-color: var(--accent); }
+.scrim { position: fixed; inset: 0; background: rgba(8, 12, 30, 0.5); z-index: 20; }
+.drawer {
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  width: min(88vw, 360px);
+  z-index: 30;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  box-shadow: 0 0 40px -8px var(--shadow);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: 12px;
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px; line-height: 1;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.menu-item {
+  display: grid;
+  grid-template-columns: 22px 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 8px;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.menu-item:hover { background: var(--sheet); }
+.menu-item[aria-current="page"] { background: var(--sheet); border-left-color: var(--margin); font-weight: 600; }
+.mi-n, .mi-c { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Vues */
+main { min-width: 0; padding-top: 10px; }
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lead { color: var(--ink-2); max-width: 62ch; margin: 8px 0 0; }
+
+.home h1 { font-size: 1.6rem; line-height: 1.35; margin: 0; }
+.home-grid { display: grid; gap: 28px; margin-top: 22px; }
+
+.daily {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+  max-width: 70ch;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0;
+}
+.daily h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.daily p { margin: 0; }
+.link-btn {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section-title { font-size: 1.15rem; margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.done { border-color: var(--accent); color: var(--accent); }
+.chip.done::before { content: "✓ "; }
+.propose {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: 0 14px 30px -22px var(--shadow);
+  padding-block: 22px;
+  padding-left: calc(var(--m) + 16px);
+  padding-right: 16px;
+}
+.propose::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--m);
+  width: 2px;
+  background: var(--margin);
+  opacity: 0.8;
+}
+.propose h1 { margin: 0; font-size: 1.7rem; line-height: 1.35; }
+.p-meta { margin: 0; color: var(--ink-2); font-size: 14px; }
+.p-seed { margin: 4px 0 0; max-width: 58ch; }
+.p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: 10px 16px;
+  background: var(--paper);
+  border: 1px solid var(--grid-strong);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.label a { color: var(--accent); text-underline-offset: 3px; }
+.sheet > .seed-full { margin: 0 0 14px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: start;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px;
+  text-decoration: none;
+}
+.card:hover { border-color: var(--accent); }
+.card-e { font-size: 1.4rem; line-height: 1.2; grid-row: span 3; }
+.card-n { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.card-t { font-weight: 600; line-height: 1.3; }
+.card-c { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bar {
+  grid-column: 2;
+  height: 4px;
+  background: var(--grid);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+
+.recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 70ch; }
+.recent button, .result {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.recent button:hover, .result:hover { border-color: var(--accent); }
+.r-meta { font-size: 12px; color: var(--ink-2); letter-spacing: 0.02em; }
+.r-snip { overflow-wrap: anywhere; }
+.empty { color: var(--ink-2); margin: 0; max-width: 62ch; }
+
+/* Feuille d'un chapitre */
+.sheet {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  box-shadow: 0 14px 30px -22px var(--shadow);
+  padding-block: 20px 28px;
+  padding-left: calc(var(--m) + 16px);
+  padding-right: 14px;
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--m);
+  width: 2px;
+  background: var(--margin);
+  opacity: 0.8;
+}
+.chapter-head { display: grid; gap: 4px; margin-bottom: 14px; }
+.chapter-head h1 { margin: 0; font-size: 1.45rem; line-height: 1.4; }
+.chapter-head .count { color: var(--ink-2); font-size: 13px; margin: 0; font-variant-numeric: tabular-nums; }
+.toolbar { display: flex; gap: 16px; margin-bottom: 4px; }
+
+.entries { display: grid; }
+.entry { border-top: 1px solid var(--rule); }
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry > summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 12px 0;
+}
+.entry > summary::-webkit-details-marker { display: none; }
+.entry > summary::after {
+  content: "";
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: rotate(45deg);
+  margin: 0 4px 3px 2px;
+  transition: transform 0.15s;
+}
+.entry[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+.e-name { font-weight: 600; grid-column: 1; }
+.e-seed {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.entry[open] .e-seed { display: none; }
+.mark {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ok);
+  white-space: nowrap;
+}
+.entry-body { display: grid; gap: 10px; padding: 0 0 16px; }
+.seed-full { margin: 0; color: var(--ink-2); font-size: 14px; max-width: 64ch; }
+.seed-full b { color: var(--ink); font-weight: 600; }
+
+.ruled {
+  display: block;
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  font: inherit;
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--grid-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--grid) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--grid) 31px 32px);
+  border: 1px solid var(--grid-strong);
+  border-radius: 2px;
+  padding: 0 12px;
+  min-height: 160px;
+}
+.ruled::placeholder { color: var(--ink-2); opacity: 0.6; }
+.ruled:focus-visible { outline-offset: 0; }
+
+.extras { margin-top: 30px; }
+.extras h2 { margin: 0 0 4px; font-size: 1.15rem; line-height: 1.4; }
+.extras > p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px 16px;
+}
+.extra { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.extra .ruled { min-height: 96px; }
+.extra .hint { font-size: 13px; color: var(--ink-2); margin: 0; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.pager a {
+  text-decoration: none;
+  padding: 8px 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+.pager a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.results { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; max-width: 70ch; }
+
+@media (min-width: 640px) {
+  :root { --m: 40px; }
+  .search { flex: 0 1 340px; }
+  .brand { font-size: 1.8rem; }
+  .sheet { padding-right: 28px; padding-block: 28px 36px; }
+}
+@media (min-width: 900px) {
+  :root { --m: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry > summary::after { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Ouvrir le menu des chapitres" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#accueil">Cahier de culture</a>
+    <span class="status" id="status" data-state="saved" role="status" aria-live="polite"><i></i><span id="status-text">Enregistré</span></span>
+    <div class="search">
+      <label for="q" hidden>Chercher dans le cahier</label>
+      <input id="q" type="search" placeholder="Chercher un sujet ou une note" autocomplete="off" enterkeyhint="search">
+    </div>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="drawer" id="menu" aria-label="Chapitres" hidden>
+    <div class="drawer-head"><p class="label">Chapitres</p><button class="icon-btn" id="menu-close" type="button" aria-label="Fermer le menu">&times;</button></div>
+    <div id="nav"></div>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATS = [
+    { e: "🔬", t: "Sciences et découvertes", s: "Sciences", subs: [
+      ["Physique", "La lumière voyage dans le vide à environ 299 792 km/s."],
+      ["Chimie", "Le tableau périodique de Mendeleïev (1869) classe les éléments à partir de leur masse atomique."],
+      ["Biologie", "La cellule est l'unité de base de tous les êtres vivants."],
+      ["Génétique et ADN", "La double hélice de l'ADN est décrite en 1953 par Watson et Crick, avec l'appui des clichés de Rosalind Franklin."],
+      ["Anatomie humaine", "Un adulte possède 206 os."],
+      ["Médecine", "En 1796, Edward Jenner met au point le premier vaccin, contre la variole."],
+      ["Neurosciences", "Le cerveau humain compte environ 86 milliards de neurones."],
+      ["Mathématiques", "Pi (π) est le rapport entre la circonférence d'un cercle et son diamètre, soit environ 3,14159."],
+      ["Inventions et innovations", "Gutenberg met au point l'imprimerie à caractères mobiles vers 1450."],
+      ["Intelligence artificielle", "L'expression « intelligence artificielle » naît en 1956, lors de la conférence de Dartmouth."],
+      ["La dilatation du temps", "Selon la relativité, le temps s'écoule plus lentement pour un objet très rapide ou proche d'une forte gravité. Les horloges des satellites GPS en tiennent compte.", 1],
+      ["L'entropie", "Mesure du désordre d'un système. Selon le second principe de la thermodynamique, l'entropie d'un système isolé ne diminue pas.", 1],
+      ["La superposition quantique", "Avant la mesure, un système quantique est décrit par une combinaison de plusieurs états possibles. Le chat de Schrödinger (1935) l'illustre.", 1],
+      ["La théorie du chaos", "De minuscules écarts au départ peuvent produire des résultats très différents : c'est l'effet papillon, mis en avant par Edward Lorenz dans les années 1960.", 1],
+      ["L'effet observateur", "En physique quantique, mesurer un système interagit avec lui et le modifie. Il ne s'agit pas de la conscience de l'observateur.", 1],
+      ["La relativité générale", "Publiée par Einstein en 1915 : la gravité est la courbure de l'espace-temps causée par la matière et l'énergie.", 1],
+      ["La biologie synthétique", "Elle conçoit ou réécrit des systèmes vivants. En 2010, le J. Craig Venter Institute crée une bactérie dotée d'un génome synthétique.", 1],
+      ["L'énergie du vide", "Énergie minimale d'un espace vide en théorie quantique, liée à l'effet Casimir, mesuré en laboratoire.", 1]
+    ]},
+    { e: "🌌", t: "Astronomie et espace", s: "Espace", subs: [
+      ["Planètes du système solaire", "Le système solaire compte huit planètes. Jupiter est la plus grande."],
+      ["Étoiles et constellations", "Le Soleil est une étoile de type naine jaune, âgée d'environ 4,6 milliards d'années."],
+      ["Galaxies", "La Voie lactée est une galaxie spirale barrée qui regroupe des centaines de milliards d'étoiles."],
+      ["Trous noirs", "La première image d'un trou noir, celui de la galaxie M87, a été publiée en 2019."],
+      ["Big Bang", "Le rayonnement fossile, découvert en 1965, est une trace de l'univers primordial."],
+      ["Exploration spatiale", "Spoutnik 1, lancé par l'URSS le 4 octobre 1957, est le premier satellite artificiel."],
+      ["NASA et SpaceX", "La NASA est créée en 1958. SpaceX est fondée en 2002."],
+      ["Vie extraterrestre", "Plus de 5 000 exoplanètes sont confirmées, mais aucune vie ailleurs que sur Terre n'a été prouvée."],
+      ["Origine de l'univers", "L'univers observable est âgé d'environ 13,8 milliards d'années."],
+      ["Mystères de l'espace", "Matière noire et énergie noire représenteraient environ 95 % du contenu de l'univers."],
+      ["Le paradoxe de Fermi", "Posé par Enrico Fermi vers 1950 : si la vie est probable, où sont les autres civilisations ?", 1],
+      ["Le Grand Filtre", "Hypothèse de Robin Hanson (1996) : une étape très improbable empêcherait la vie de devenir une civilisation visible.", 1],
+      ["La matière noire", "Matière invisible, déduite de ses effets gravitationnels, par exemple sur la rotation des galaxies.", 1],
+      ["La théorie des trous de ver", "Les ponts d'Einstein-Rosen (1935) sont des solutions de la relativité générale qui relieraient deux régions de l'espace-temps. Aucun n'a été observé.", 1],
+      ["Le principe anthropique", "Les constantes de l'univers semblent compatibles avec l'existence d'observateurs. L'idée est formulée par Brandon Carter en 1973.", 1]
+    ]},
+    { e: "🧠", t: "Philosophie et psychologie", s: "Philo et psycho", subs: [
+      ["Les grands philosophes", "Socrate n'a rien écrit. C'est son élève Platon qui a transmis sa pensée."],
+      ["La liberté", "Pour Sartre, l'existence précède l'essence : l'être humain se définit par ses choix."],
+      ["Le bonheur", "Pour Aristote, le bonheur (eudaimonia) est le but ultime de la vie humaine."],
+      ["La morale", "Kant formule l'impératif catégorique : agir selon une règle que l'on pourrait vouloir universelle."],
+      ["La conscience", "Descartes fonde sa première certitude sur le cogito : « Je pense, donc je suis »."],
+      ["L'intelligence", "En 1983, Howard Gardner propose la théorie des intelligences multiples."],
+      ["Les émotions", "Paul Ekman a décrit des émotions de base, dont la joie, la peur et la colère, reconnues dans de nombreuses cultures."],
+      ["Le comportement humain", "Dans l'expérience de Milgram (1961), une majorité de participants obéissent à l'ordre d'infliger ce qu'ils croient être des chocs douloureux."],
+      ["La mémoire", "Hermann Ebbinghaus décrit la courbe de l'oubli à la fin du XIXe siècle."],
+      ["Les grandes questions existentielles", "Qui suis-je ? D'où venons-nous ? Que devons-nous faire ? Ces questions traversent toute l'histoire de la philosophie."],
+      ["La psychologie évolutionniste", "Elle étudie comment la sélection naturelle a pu façonner nos comportements et notre cognition.", 1],
+      ["La théorie de la simulation", "Nick Bostrom (2003) soutient qu'au moins une de trois propositions est vraie, dont l'idée que nous vivons peut-être dans une simulation.", 1],
+      ["La dissonance cognitive", "Théorie de Leon Festinger (1957) : on cherche à réduire l'inconfort causé par des croyances ou des actes contradictoires.", 1],
+      ["Le biais d'autorité", "Tendance à accorder plus de crédit à une figure d'autorité, comme dans l'expérience de Milgram.", 1],
+      ["Les styles d'attachement", "Décrits à partir des travaux de John Bowlby et Mary Ainsworth : sécure, anxieux, évitant, désorganisé.", 1],
+      ["La projection", "Mécanisme de défense décrit par Freud : attribuer à autrui ses propres pensées ou émotions refoulées.", 1],
+      ["Le scarcity mindset", "Selon Mullainathan et Shafir (2013), le manque occupe l'attention et réduit les ressources mentales disponibles.", 1],
+      ["Le trauma bonding", "Lien d'attachement intense qui se forme dans une relation alternant maltraitance et gestes affectueux.", 1],
+      ["Le conformisme social", "Dans les expériences d'Asch (années 1950), de nombreux participants donnent une réponse manifestement fausse pour suivre le groupe.", 1],
+      ["La régulation émotionnelle", "Ensemble des processus par lesquels on influence les émotions que l'on ressent. James Gross distingue notamment la réévaluation cognitive et la suppression.", 1],
+      ["L'anxiété de statut", "Inquiétude liée à sa position sociale, expression popularisée par Alain de Botton en 2004.", 1],
+      ["La protection de l'identité", "Face à une menace sur l'image de soi, on peut défendre son identité plutôt que remettre ses croyances en question.", 1],
+      ["L'auto-handicapage", "Créer soi-même des obstacles pour pouvoir attribuer un éventuel échec à autre chose qu'au manque de compétence (Berglas et Jones, 1978).", 1],
+      ["Le biais de confirmation", "Tendance à rechercher et à retenir les informations qui confirment ce que l'on pense déjà.", 1],
+      ["L'impuissance apprise", "Martin Seligman, années 1960-1970 : après des échecs répétés et incontrôlables, on cesse d'essayer d'agir.", 1],
+      ["La métacognition", "Penser à sa propre façon de penser. John Flavell introduit le terme dans les années 1970.", 1]
+    ]},
+    { e: "🏛️", t: "Histoire et civilisations", s: "Histoire", subs: [
+      ["Antiquité", "L'écriture apparaît en Mésopotamie vers 3300 av. J.-C."],
+      ["Égypte ancienne", "La pierre de Rosette, découverte en 1799, permet à Champollion de déchiffrer les hiéroglyphes en 1822."],
+      ["Grèce antique", "Athènes invente la démocratie à la fin du VIe siècle av. J.-C., avec les réformes de Clisthène."],
+      ["Empire romain", "Auguste devient le premier empereur romain en 27 av. J.-C."],
+      ["Moyen Âge", "On le situe généralement entre la chute de l'Empire romain d'Occident (476) et la fin du XVe siècle."],
+      ["Renaissance", "Léonard de Vinci (1452-1519) en est l'une des figures les plus emblématiques."],
+      ["Révolutions", "La Révolution française commence en 1789. La prise de la Bastille a lieu le 14 juillet."],
+      ["Guerres mondiales", "La Première Guerre mondiale dure de 1914 à 1918, la Seconde de 1939 à 1945."],
+      ["Grandes personnalités historiques", "Napoléon Bonaparte devient empereur des Français en 1804."],
+      ["Civilisations disparues", "Les Mayas avaient développé une écriture, un calendrier et une astronomie très précis."]
+    ]},
+    { e: "🌍", t: "Géographie et monde", s: "Géographie", subs: [
+      ["Pays et capitales", "La capitale de l'Australie est Canberra, pas Sydney."],
+      ["Continents", "Selon les conventions, on compte de cinq à sept continents."],
+      ["Océans et mers", "Les océans couvrent environ 71 % de la surface de la Terre."],
+      ["Montagnes et volcans", "L'Everest culmine à environ 8 849 mètres."],
+      ["Climats", "Le climat d'un lieu dépend notamment de sa latitude, de son altitude et de sa proximité des océans."],
+      ["Drapeaux", "Le Népal est le seul pays dont le drapeau n'est pas rectangulaire."],
+      ["Cultures et traditions", "Le repas gastronomique des Français est inscrit au patrimoine immatériel de l'UNESCO depuis 2010."],
+      ["Frontières et territoires", "La plus longue frontière terrestre du monde sépare le Canada et les États-Unis."],
+      ["Lieux insolites", "La mer Morte se trouve à environ 430 mètres sous le niveau de la mer."],
+      ["Géopolitique", "L'ONU compte 193 États membres."]
+    ]},
+    { e: "🎨", t: "Arts et culture", s: "Arts", subs: [
+      ["Peinture", "La Joconde, de Léonard de Vinci, est exposée au musée du Louvre."],
+      ["Sculpture", "Auguste Rodin est l'auteur du Penseur et du Baiser."],
+      ["Architecture", "La tour Eiffel est inaugurée en 1889 pour l'Exposition universelle."],
+      ["Photographie", "Le daguerréotype, premier procédé photographique, est présenté en 1839."],
+      ["Cinéma", "Les frères Lumière organisent la première projection payante à Paris le 28 décembre 1895."],
+      ["Littérature", "Victor Hugo publie Les Misérables en 1862."],
+      ["Musique", "Mozart a composé environ 600 œuvres en 35 ans de vie."],
+      ["Théâtre", "Molière (1622-1673) est l'auteur du Misanthrope et de Tartuffe."],
+      ["Art contemporain", "En 1917, Marcel Duchamp présente un urinoir sous le titre Fontaine."],
+      ["Grands artistes", "Pablo Picasso et Georges Braque sont les cofondateurs du cubisme."]
+    ]},
+    { e: "⚖️", t: "Politique et société", s: "Société", subs: [
+      ["Démocratie", "Le mot vient du grec dêmos (le peuple) et kratos (le pouvoir)."],
+      ["Institutions politiques", "En France, la Ve République repose sur la Constitution de 1958."],
+      ["Droits de l'homme", "La Déclaration universelle des droits de l'homme est adoptée par l'ONU le 10 décembre 1948."],
+      ["Justice", "Montesquieu théorise la séparation des pouvoirs législatif, exécutif et judiciaire."],
+      ["Économie", "Adam Smith publie La Richesse des nations en 1776."],
+      ["Monnaie", "Les pièces et billets en euros entrent en circulation le 1er janvier 2002."],
+      ["Sociologie", "Émile Durkheim est l'un des fondateurs de la sociologie française."],
+      ["Religions et croyances", "Le christianisme, l'islam, l'hindouisme et le bouddhisme figurent parmi les religions les plus répandues."],
+      ["Grandes idéologies", "Libéralisme, socialisme, conservatisme, écologisme : chaque courant propose sa façon d'organiser la société."],
+      ["Actualité internationale", "Note ici les événements que tu veux retenir, avec leur date et leur source."]
+    ]},
+    { e: "🐾", t: "Nature et environnement", s: "Nature", subs: [
+      ["Animaux", "Le poulpe possède trois cœurs."],
+      ["Plantes", "La photosynthèse transforme lumière, eau et dioxyde de carbone en sucres et en dioxygène."],
+      ["Écosystèmes", "Un écosystème réunit des êtres vivants (la biocénose) et leur milieu (le biotope)."],
+      ["Océans", "La fosse des Mariannes, près de 11 000 mètres de profondeur, est le point le plus profond connu."],
+      ["Forêts", "L'Amazonie est la plus grande forêt tropicale du monde."],
+      ["Climat", "Le climat décrit les conditions météorologiques moyennes sur une période d'au moins 30 ans."],
+      ["Réchauffement climatique", "L'accord de Paris (2015) vise à limiter le réchauffement nettement sous 2 °C, en poursuivant 1,5 °C."],
+      ["Biodiversité", "Environ 2 millions d'espèces sont décrites, et on estime qu'il en existe bien davantage."],
+      ["Phénomènes naturels", "Un tsunami est le plus souvent provoqué par un séisme sous-marin."],
+      ["Espèces disparues", "Le dodo, oiseau de l'île Maurice, a disparu au XVIIe siècle."]
+    ]},
+    { e: "💡", t: "Technologies et inventions", s: "Technologies", subs: [
+      ["Informatique", "Ada Lovelace est considérée comme l'auteure du premier programme informatique, au XIXe siècle."],
+      ["Internet", "Le World Wide Web est inventé par Tim Berners-Lee en 1989, au CERN."],
+      ["Robotique", "Le mot « robot » vient du tchèque robota (travail forcé) et se diffuse grâce à Karel Čapek, en 1920."],
+      ["Intelligence artificielle", "Les modèles de langage apprennent à partir de très grandes quantités de textes."],
+      ["Télécommunications", "Alexander Graham Bell dépose le brevet du téléphone en 1876."],
+      ["Automobile", "Karl Benz dépose en 1886 le brevet d'une automobile à moteur à essence."],
+      ["Aviation", "Les frères Wright réussissent le premier vol motorisé contrôlé en 1903."],
+      ["Énergies", "Le solaire, l'éolien, l'hydraulique et le nucléaire n'émettent pas de CO₂ pendant leur fonctionnement."],
+      ["Grandes inventions", "La machine à vapeur perfectionnée par James Watt a été un moteur de la révolution industrielle."],
+      ["Technologies du futur", "Ordinateur quantique, fusion nucléaire, biotechnologies : note ici les pistes qui t'intriguent."]
+    ]},
+    { e: "🕵️", t: "Mystères et connaissances insolites", s: "Mystères", subs: [
+      ["Énigmes historiques", "L'identité du Masque de fer, prisonnier sous Louis XIV, fait encore débat."],
+      ["Mystères archéologiques", "Les lignes de Nazca, au Pérou, sont des géoglyphes que l'on voit surtout depuis les airs."],
+      ["Civilisations inconnues", "L'écriture de la civilisation de la vallée de l'Indus n'a toujours pas été déchiffrée."],
+      ["Phénomènes inexpliqués", "Les enquêtes sur le triangle des Bermudes n'y relèvent pas plus de disparitions que dans d'autres zones très fréquentées."],
+      ["Records du monde", "Le Burj Khalifa, à Dubaï, dépasse 828 mètres de hauteur."],
+      ["Faits étonnants", "Les bananes sont très légèrement radioactives, à cause du potassium-40."],
+      ["Expériences scientifiques", "Avec les fentes d'Young, la lumière se comporte comme une onde."],
+      ["Illusions d'optique", "L'illusion de Müller-Lyer fait paraître inégaux deux segments de même longueur."],
+      ["Paradoxes", "Le bateau de Thésée : si l'on remplace toutes ses pièces, est-ce encore le même bateau ?"],
+      ["Légendes et mythes", "La légende du roi Arthur mêle récits celtiques et littérature médiévale."]
+    ]},
+    { e: "📖", t: "Littérature et grands auteurs", s: "Littérature", subs: [
+      ["Romans classiques", "Le Rouge et le Noir, de Stendhal, paraît en 1830."],
+      ["Poésie", "Les Fleurs du mal, de Baudelaire, paraît en 1857."],
+      ["Grands écrivains", "Marcel Proust écrit À la recherche du temps perdu, publié entre 1913 et 1927."],
+      ["Mythologie grecque", "Zeus règne sur l'Olympe. Ses frères Poséidon et Hadès gouvernent la mer et les Enfers."],
+      ["Mythologie nordique", "Odin est le dieu principal des Ases. Thor porte le marteau Mjöllnir."],
+      ["Contes et légendes", "Charles Perrault publie ses Contes en 1697."],
+      ["Citations célèbres", "Note ici les phrases qui te marquent, avec le nom de leur auteur."],
+      ["Livres incontournables", "Note les livres que tu veux lire, et ceux que tu as aimés."]
+    ]},
+    { e: "🧬", t: "Le corps humain et la vie", s: "Corps humain", subs: [
+      ["Fonctionnement du cerveau", "Le cerveau d'un adulte pèse environ 1,4 kg."],
+      ["Sommeil", "Une nuit se compose de plusieurs cycles d'environ 90 minutes."],
+      ["Nutrition", "Les nutriments se répartissent en glucides, lipides, protéines, vitamines et minéraux."],
+      ["Système nerveux", "Il comprend le système nerveux central (cerveau et moelle épinière) et le système périphérique."],
+      ["Système immunitaire", "Les globules blancs, ou leucocytes, défendent l'organisme contre les agents infectieux."],
+      ["Reproduction", "Un être humain naît d'une cellule unique, issue de la fécondation."],
+      ["Évolution humaine", "Homo sapiens apparaît en Afrique il y a environ 300 000 ans."],
+      ["Génétique", "Chaque cellule humaine contient 23 paires de chromosomes."],
+      ["Vieillissement", "Les télomères, extrémités des chromosomes, raccourcissent à chaque division cellulaire."],
+      ["La neuroplasticité", "Capacité du cerveau à modifier ses connexions en fonction de l'expérience et de l'apprentissage.", 1],
+      ["Les systèmes dopaminergiques", "La dopamine est liée à la motivation et à l'anticipation de la récompense, pas seulement au plaisir.", 1],
+      ["Le cortisol et le stress", "Hormone du stress libérée par les glandes surrénales, avec un pic naturel au réveil.", 1],
+      ["L'architecture du sommeil", "Une nuit alterne sommeil lent léger, sommeil lent profond et sommeil paradoxal, en cycles d'environ 90 minutes.", 1],
+      ["L'inflammation", "Réponse de défense de l'organisme. Devenue chronique, elle est associée à de nombreuses maladies.", 1],
+      ["L'axe intestin-cerveau", "Le système nerveux entérique compte des centaines de millions de neurones et communique avec le cerveau, notamment par le nerf vague.", 1],
+      ["La physiologie du burn-out", "L'OMS le décrit comme un phénomène lié à un stress chronique au travail qui n'a pas été géré avec succès.", 1],
+      ["L'effet placebo", "Une amélioration peut survenir après un traitement sans principe actif, grâce aux attentes et au contexte.", 1],
+      ["La perception de la douleur", "La douleur est construite par le cerveau à partir de signaux nerveux. La théorie du portillon (Melzack et Wall, 1965) décrit un contrôle dans la moelle épinière.", 1],
+      ["Les états modifiés de conscience", "Méditation, hypnose, rêve, certaines substances : la conscience peut fonctionner autrement que dans l'état ordinaire.", 1]
+    ]}
+  ];
+
+  var EXTRAS = [
+    { id: "r1", label: "Le savais-tu ?", hint: "Un fait surprenant", ph: "Un fait qui t'a étonné…" },
+    { id: "r2", label: "Personnage du mois", hint: "Une personnalité à découvrir", ph: "Qui, quand, pourquoi c'est important…" },
+    { id: "r3", label: "Mot du jour", hint: "Un mot compliqué et sa définition", ph: "Le mot, sa définition, un exemple…" },
+    { id: "r4", label: "Date historique", hint: "Un événement important", ph: "La date et ce qui s'est passé…" },
+    { id: "r5", label: "Question philosophique", hint: "Une question qui fait réfléchir", ph: "La question, puis ta réponse…" },
+    { id: "r6", label: "Concept à retenir", hint: "Une notion importante expliquée simplement", ph: "La notion, en tes propres mots…" }
+  ];
+
+  var INDEX = {};
+  var FLAT = [];
+  var TOPICS = [];
+  var LEGACY = {};
+  var TOTAL = 0;
+  CATS.forEach(function (c, i) {
+    c.id = "c" + (i + 1);
+    c.n = i + 1;
+    var all = c.subs;
+    c.subs = [];
+    all.forEach(function (x, j) {
+      var oldId = c.id + "-s" + (j + 1);
+      if (x[2]) {
+        var t = { id: "t" + (TOPICS.length + 1), name: x[0], seed: x[1], cat: c, topic: true };
+        INDEX[t.id] = t;
+        LEGACY[oldId] = t.id;
+        TOPICS.push(t);
+      } else {
+        var sp = { id: oldId, name: x[0], seed: x[1], cat: c };
+        INDEX[sp.id] = sp;
+        FLAT.push(sp);
+        c.subs.push(sp);
+      }
+    });
+    TOTAL += c.subs.length;
+    c.extras = EXTRAS.map(function (x) {
+      var r = { id: c.id + "-" + x.id, name: x.label, hint: x.hint, ph: x.ph, cat: c, extra: true };
+      INDEX[r.id] = r;
+      return r;
+    });
+  });
+
+  var LS = "cahier-culture-v1";
+  var notes = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(LS) || "{}");
+    Object.keys(raw || {}).forEach(function (k0) {
+      var k = LEGACY[k0] || k0;
+      var v = raw[k0];
+      if (INDEX[k] && v && typeof v.t === "string" && !(notes[k] && notes[k].at >= (+v.at || 0))) notes[k] = { t: v.t, at: +v.at || 0 };
+    });
+  } catch (e) { notes = {}; }
+  function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(notes)); } catch (e) {} }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var view = $("#view");
+  var navEl = $("#nav");
+  var qEl = $("#q");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function filled(key) { return !!(notes[key] && notes[key].t.trim()); }
+  function filledCount(cat) { return cat.subs.filter(function (s) { return filled(s.id); }).length; }
+  function snippet(t, n) {
+    t = t.replace(/\s+/g, " ").trim();
+    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+  /* ---------- Enregistrement ---------- */
+  var col = null, dbReady = false, synced = false, slow = false, hadError = false;
+  var timers = {}, inflight = {}, again = {};
+  function busy() { return Object.keys(timers).length > 0 || Object.keys(inflight).length > 0; }
+  function setStatus() {
+    var st, tx;
+    if (!dbReady) { st = busy() ? "saving" : "saved"; tx = busy() ? "Enregistrement…" : "Enregistré"; }
+    else if (!col) { st = "local"; tx = "Enregistré sur cet appareil"; }
+    else if (hadError) { st = "error"; tx = "Erreur, nouvel essai à la prochaine saisie"; }
+    else if (busy()) { st = "saving"; tx = "Enregistrement…"; }
+    else if (!synced && slow) { st = "slow"; tx = "Synchronisation en attente"; }
+    else { st = "saved"; tx = "Enregistré"; }
+    var el = $("#status");
+    el.setAttribute("data-state", st);
+    $("#status-text").textContent = tx;
+  }
+  function docFor(key) { return col.doc("n-" + key); }
+  function flush(key) {
+    if (timers[key]) { clearTimeout(timers[key]); delete timers[key]; }
+    if (!dbReady || !col) { setStatus(); return; }
+    if (inflight[key]) { again[key] = true; return; }
+    var n = notes[key];
+    if (!n) { setStatus(); return; }
+    inflight[key] = true;
+    setStatus();
+    docFor(key).set({ t: n.t, at: n.at }).then(function () {
+      hadError = false;
+    }, function () {
+      hadError = true;
+    }).then(function () {
+      delete inflight[key];
+      if (again[key]) { delete again[key]; flush(key); return; }
+      setStatus();
+    });
+  }
+  function schedule(key) {
+    if (timers[key]) clearTimeout(timers[key]);
+    timers[key] = setTimeout(function () { flush(key); }, 900);
+    setStatus();
+  }
+  function flushAll() { Object.keys(timers).forEach(flush); }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushAll(); });
+  window.addEventListener("pagehide", flushAll);
+
+  function onEdit(key, value) {
+    notes[key] = { t: value, at: Date.now() };
+    saveLocal();
+    schedule(key);
+    refreshMeta();
+  }
+
+  var ready = (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var db = await window.claude.use("db");
+      var user = await window.claude.use("user");
+      if (!db || !user) return;
+      var id = await user.id();
+      if (!id) return;
+      col = db.collection("data/users/" + id);
+    } catch (e) { col = null; }
+  })();
+
+  ready.then(function () {
+    dbReady = true;
+    setStatus();
+    if (!col) return;
+    var slowTimer = setTimeout(function () { slow = true; setStatus(); }, 10000);
+    col.onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) { synced = true; slow = false; clearTimeout(slowTimer); }
+      var changed = [];
+      var remote = {};
+      snap.docs.forEach(function (d) {
+        var rawKey = d.id.replace(/^n-/, "");
+        var key = LEGACY[rawKey] || rawKey;
+        var v = d.data();
+        if (!INDEX[key] || !v || typeof v.t !== "string") return;
+        if (!LEGACY[rawKey]) remote[key] = true;
+        if (timers[key] || inflight[key]) return;
+        var local = notes[key];
+        var rat = +v.at || 0;
+        if (!local || rat > local.at) {
+          if (!local || local.t !== v.t) changed.push(key);
+          notes[key] = { t: v.t, at: rat };
+        } else if (local.at > rat && local.t !== v.t) {
+          flush(key);
+        }
+      });
+      if (synced) {
+        Object.keys(notes).forEach(function (k) {
+          if (!remote[k] && notes[k].t.trim() && !timers[k] && !inflight[k]) flush(k);
+        });
+      }
+      saveLocal();
+      refreshMeta();
+      syncTextareas(changed);
+      setStatus();
+    }, function () {
+      hadError = true;
+      setStatus();
+    });
+  });
+
+  /* ---------- Rendu ---------- */
+  function buildNav() {
+    var h = '<a class="menu-item" href="#accueil" data-route="home"><span class="mi-n"></span><span>📓</span><span class="mi-t">Accueil</span><span class="mi-c"></span></a>';
+    CATS.forEach(function (c) {
+      h += '<a class="menu-item" href="#' + c.id + '" data-route="' + c.id + '"><span class="mi-n">' + pad(c.n) + '</span><span>' + c.e + '</span><span class="mi-t">' + esc(c.t) + '</span><span class="mi-c" data-count="' + c.id + '"></span></a>';
+    });
+    navEl.innerHTML = h;
+  }
+
+  var current = "home";
+  var pendingOpen = null;
+
+  var proposed = null;
+  function pickTopic(avoid) {
+    var pool = TOPICS.filter(function (t) { return t !== avoid && !filled(t.id); });
+    if (!pool.length) pool = TOPICS.filter(function (t) { return t !== avoid; });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function fillProposal() {
+    var t = proposed;
+    $("#p-meta").textContent = t.cat.e + " " + t.cat.t;
+    $("#p-title").textContent = t.name;
+    $("#p-seed").textContent = t.seed;
+    $("#p-go").setAttribute("data-go", t.id);
+  }
+
+  function renderHome() {
+    if (!proposed) proposed = pickTopic(null);
+    var chips = TOPICS.map(function (t) {
+      return '<button class="chip" type="button" data-go="' + t.id + '" data-chip="' + t.id + '" title="' + esc(t.cat.t) + '">' + esc(t.name) + '</button>';
+    }).join("");
+    view.innerHTML = '<section class="home"><div class="propose"><p class="label">Sujet à étudier</p><p class="p-meta" id="p-meta"></p>' +
+      '<h1 class="hand" id="p-title"></h1><p class="p-seed" id="p-seed"></p>' +
+      '<div class="p-actions"><button class="btn primary" type="button" id="p-go" data-go="">Étudier ce sujet</button><button class="btn" type="button" id="reroll">Un autre sujet</button></div></div>' +
+      '<div class="home-grid"><div><h2 class="section-title hand">Tous mes sujets</h2><p class="lead" id="prio-count" style="margin:0 0 12px"></p><div class="chips">' + chips + '</div></div>' +
+      '<div><h2 class="section-title hand">Dernières notes</h2><div id="recent"></div></div></div></section>';
+    fillProposal();
+    renderRecent();
+  }
+
+  function renderTopic(t) {
+    var i = TOPICS.indexOf(t);
+    var prev = TOPICS[i - 1], next = TOPICS[i + 1];
+    var h = '<article class="sheet"><header class="chapter-head"><p class="label">Sujet à étudier · <a href="#' + t.cat.id + '">' + esc(t.cat.t) + '</a></p>' +
+      '<h1 class="hand">' + esc(t.name) + '</h1></header>' +
+      '<p class="seed-full"><b>Repère.</b> ' + esc(t.seed) + '</p>' +
+      '<label for="t-' + t.id + '" hidden>Mes notes sur ' + esc(t.name) + '</label>' +
+      '<textarea class="ruled" id="t-' + t.id + '" data-key="' + t.id + '" data-rows="12" placeholder="Ce que tu comprends, ce qui t\'intrigue, tes sources…" spellcheck="true"></textarea>' +
+      '<nav class="pager" aria-label="Autres sujets">' +
+      (prev ? '<a href="#' + prev.id + '">← ' + esc(prev.name) + '</a>' : '<a href="#accueil">← Accueil</a>') +
+      (next ? '<a href="#' + next.id + '">' + esc(next.name) + ' →</a>' : '<a href="#accueil">Accueil →</a>') +
+      '</nav></article>';
+    view.innerHTML = h;
+    $$("textarea.ruled", view).forEach(function (ta) {
+      var n = notes[ta.getAttribute("data-key")];
+      ta.value = n ? n.t : "";
+      autosize(ta);
+    });
+  }
+
+  function renderRecent() {
+    var box = $("#recent");
+    if (!box) return;
+    var list = Object.keys(notes).filter(function (k) { return filled(k); }).sort(function (a, b) { return notes[b].at - notes[a].at; }).slice(0, 5);
+    box.textContent = "";
+    if (!list.length) {
+      var p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "Tes notes apparaîtront ici. Choisis un chapitre et ouvre une sous-partie pour écrire la première.";
+      box.appendChild(p);
+      return;
+    }
+    var ul = document.createElement("ul");
+    ul.className = "recent";
+    list.forEach(function (k) {
+      var it = INDEX[k];
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-go", it.topic ? it.id : it.cat.id);
+      b.setAttribute("data-key", it.topic ? "" : k);
+      var m = document.createElement("span");
+      m.className = "r-meta";
+      m.textContent = (it.topic ? "Sujet · " : it.cat.s + " · ") + it.name;
+      var s = document.createElement("span");
+      s.className = "r-snip";
+      s.textContent = snippet(notes[k].t, 140);
+      b.appendChild(m);
+      b.appendChild(s);
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  function renderCategory(c) {
+    var h = '<article class="sheet"><header class="chapter-head"><p class="label">Chapitre ' + pad(c.n) + ' sur ' + CATS.length + '</p>' +
+      '<h1 class="hand">' + c.e + " " + esc(c.t) + '</h1><p class="count" data-count-long="' + c.id + '"></p></header>' +
+      '<div class="toolbar"><button class="link-btn" type="button" id="toggle-all">Tout ouvrir</button></div><div class="entries">';
+    c.subs.forEach(function (s) {
+      h += '<details class="entry" data-key="' + s.id + '"><summary><span class="e-name">' + esc(s.name) + '</span><span class="mark" hidden>Noté</span><span class="e-seed">' + esc(s.seed) + '</span></summary>' +
+        '<div class="entry-body"><p class="seed-full"><b>Repère.</b> ' + esc(s.seed) + '</p>' +
+        '<label for="t-' + s.id + '" hidden>Mes notes sur ' + esc(s.name) + '</label>' +
+        '<textarea class="ruled" id="t-' + s.id + '" data-key="' + s.id + '" data-rows="5" placeholder="Écris ici ce que tu veux retenir…" spellcheck="true"></textarea></div></details>';
+    });
+    h += '</div><section class="extras"><h2 class="hand">Pour finir le chapitre</h2><p>Six rubriques à remplir quand tu tombes sur quelque chose qui mérite d\'être gardé.</p><div class="extras-grid">';
+    c.extras.forEach(function (r) {
+      h += '<div class="extra"><label class="label" for="t-' + r.id + '">' + esc(r.name) + '</label><p class="hint">' + esc(r.hint) + '</p>' +
+        '<textarea class="ruled" id="t-' + r.id + '" data-key="' + r.id + '" data-rows="3" placeholder="' + esc(r.ph) + '" spellcheck="true"></textarea></div>';
+    });
+    h += '</div></section><nav class="pager" aria-label="Chapitres voisins">';
+    var prev = CATS[c.n - 2], next = CATS[c.n];
+    h += prev ? '<a href="#' + prev.id + '">← ' + esc(prev.s) + '</a>' : '<a href="#accueil">← Accueil</a>';
+    h += next ? '<a href="#' + next.id + '">' + esc(next.s) + ' →</a>' : '<a href="#accueil">Accueil →</a>';
+    h += '</nav></article>';
+    view.innerHTML = h;
+    $$("textarea.ruled", view).forEach(function (ta) {
+      var n = notes[ta.getAttribute("data-key")];
+      ta.value = n ? n.t : "";
+    });
+    $$("details.entry", view).forEach(function (d) {
+      if (filled(d.getAttribute("data-key"))) d.open = true;
+    });
+    if (pendingOpen) {
+      var d = $('details.entry[data-key="' + pendingOpen + '"]', view);
+      if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ block: "start" }); }, 0); }
+    }
+    $$("textarea.ruled", view).forEach(autosize);
+  }
+
+  function autosize(ta) {
+    if (!ta.offsetParent) return;
+    var min = (+ta.getAttribute("data-rows") || 3) * 32;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(min, ta.scrollHeight + 32) + 2 + "px";
+  }
+
+  function syncTextareas(keys) {
+    keys.forEach(function (k) {
+      var ta = document.getElementById("t-" + k);
+      if (!ta || document.activeElement === ta) return;
+      ta.value = notes[k] ? notes[k].t : "";
+      autosize(ta);
+    });
+  }
+
+  function refreshMeta() {
+    CATS.forEach(function (c) {
+      var n = filledCount(c);
+      $$('[data-count="' + c.id + '"]').forEach(function (el) { el.textContent = n + " / " + c.subs.length; });
+      var bar = $('[data-bar="' + c.id + '"]');
+      if (bar) bar.style.width = Math.round(100 * n / c.subs.length) + "%";
+      var lg = $('[data-count-long="' + c.id + '"]');
+      if (lg) lg.textContent = n + " sous-partie" + (n > 1 ? "s" : "") + " notée" + (n > 1 ? "s" : "") + " sur " + c.subs.length;
+    });
+    $$("details.entry", view).forEach(function (d) {
+      var m = $(".mark", d);
+      if (m) m.hidden = !filled(d.getAttribute("data-key"));
+    });
+    var done = 0, total = 0;
+    $$("[data-chip]").forEach(function (b) {
+      var f = filled(b.getAttribute("data-chip"));
+      b.classList.toggle("done", f);
+      total++;
+      if (f) done++;
+    });
+    var pc = $("#prio-count");
+    if (pc) pc.textContent = done + " sur " + total + " sujets abordés";
+    renderRecent();
+  }
+
+  function setActive(id) {
+    $$(".menu-item", navEl).forEach(function (a) {
+      if (a.getAttribute("data-route") === id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function route() {
+    var h = location.hash.slice(1);
+    var c = CATS.filter(function (x) { return x.id === h; })[0];
+    var t = !c && INDEX[h] && INDEX[h].topic ? INDEX[h] : null;
+    current = c ? c.id : t ? t.id : "home";
+    setActive(c ? c.id : t ? "" : "home");
+    if (c) renderCategory(c); else if (t) renderTopic(t); else renderHome();
+    refreshMeta();
+    if (!pendingOpen) window.scrollTo(0, 0);
+    pendingOpen = null;
+  }
+
+  function go(catId, key) {
+    pendingOpen = key || null;
+    qEl.value = "";
+    if (location.hash === "#" + catId) route(); else location.hash = catId;
+  }
+
+  function renderSearch(q) {
+    var nq = norm(q.trim());
+    var hits = [];
+    Object.keys(INDEX).forEach(function (k) {
+      var it = INDEX[k];
+      var note = notes[k] ? notes[k].t : "";
+      var inNote = note && norm(note).indexOf(nq) >= 0;
+      var inName = norm(it.name).indexOf(nq) >= 0;
+      var inSeed = !it.extra && norm(it.seed).indexOf(nq) >= 0;
+      if (inNote || inName || inSeed) hits.push({ it: it, k: k, note: inNote ? note : "", rank: inNote ? 0 : inName ? 1 : 2 });
+    });
+    hits.sort(function (a, b) { return a.rank - b.rank; });
+    view.innerHTML = '<h2 class="section-title hand" style="margin-top:4px">Résultats</h2><div id="res"></div>';
+    var box = $("#res");
+    if (!hits.length) {
+      var p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "Rien ne correspond à « " + q.trim() + " ». Essaie un autre mot.";
+      box.appendChild(p);
+      return;
+    }
+    var ul = document.createElement("ul");
+    ul.className = "results";
+    hits.slice(0, 30).forEach(function (h) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "result";
+      b.setAttribute("data-go", h.it.topic ? h.it.id : h.it.cat.id);
+      b.setAttribute("data-key", h.it.topic ? "" : h.k);
+      var m = document.createElement("span");
+      m.className = "r-meta";
+      m.textContent = (h.it.topic ? "Sujet · " : h.it.cat.s + " · ") + h.it.name + (h.note ? " · dans tes notes" : "");
+      var s = document.createElement("span");
+      s.className = "r-snip";
+      s.textContent = h.note ? snippet(h.note, 140) : (h.it.seed ? snippet(h.it.seed, 140) : h.it.hint);
+      b.appendChild(m);
+      b.appendChild(s);
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  /* ---------- Événements ---------- */
+  view.addEventListener("input", function (e) {
+    var ta = e.target;
+    if (ta.matches && ta.matches("textarea.ruled")) {
+      onEdit(ta.getAttribute("data-key"), ta.value);
+      autosize(ta);
+    }
+  });
+  view.addEventListener("focusout", function (e) {
+    var ta = e.target;
+    if (ta.matches && ta.matches("textarea.ruled")) {
+      var k = ta.getAttribute("data-key");
+      if (timers[k]) flush(k);
+    }
+  });
+  view.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d.matches && d.matches("details.entry")) {
+      if (d.open) $$("textarea.ruled", d).forEach(autosize);
+      var all = $$("details.entry", view);
+      var btn = $("#toggle-all");
+      if (btn) btn.textContent = all.every(function (x) { return x.open; }) ? "Tout fermer" : "Tout ouvrir";
+    }
+  }, true);
+  view.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-go], #toggle-all, #reroll") : null;
+    if (!t) return;
+    if (t.id === "reroll") {
+      proposed = pickTopic(proposed);
+      fillProposal();
+      return;
+    }
+    if (t.id === "toggle-all") {
+      var all = $$("details.entry", view);
+      var open = !all.every(function (x) { return x.open; });
+      all.forEach(function (x) { x.open = open; });
+      t.textContent = open ? "Tout fermer" : "Tout ouvrir";
+      return;
+    }
+    go(t.getAttribute("data-go"), t.getAttribute("data-key"));
+  });
+  qEl.addEventListener("input", function () {
+    var v = qEl.value;
+    if (v.trim().length >= 2) renderSearch(v); else route();
+  });
+  window.addEventListener("hashchange", function () { qEl.value = ""; route(); });
+  var rz;
+  window.addEventListener("resize", function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { $$("textarea.ruled", view).forEach(autosize); }, 150);
+  });
+
+  var menuBtn = $("#menu-btn"), menu = $("#menu"), scrim = $("#scrim");
+  function openMenu() {
+    menu.hidden = false;
+    scrim.hidden = false;
+    menuBtn.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
+    $("#menu-close").focus();
+  }
+  function closeMenu(returnFocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    scrim.hidden = true;
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+    if (returnFocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function () { if (menu.hidden) openMenu(); else closeMenu(true); });
+  scrim.addEventListener("click", function () { closeMenu(true); });
+  $("#menu-close").addEventListener("click", function () { closeMenu(true); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(true); });
+  navEl.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.menu-item") : null;
+    if (!a) return;
+    qEl.value = "";
+    closeMenu(false);
+    if (location.hash === a.getAttribute("href")) { e.preventDefault(); route(); }
+  });
+
+  buildNav();
+  setStatus();
+  route();
+})();
+</script>
+
+</body></html>

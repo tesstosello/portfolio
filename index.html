@@ -12,14 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Poiret+One&display=swap">
 
 <style>
-/* ==========================================================
-   CSS DU PORTFOLIO
-   Le CSS dit au navigateur COMMENT afficher le HTML :
-   couleurs, tailles, espaces, positions, animations.
-   Une règle s'écrit :  sélecteur { propriété: valeur; }
-   Exemple :  .btn { color: white; }  -> tous les éléments
-   qui ont class="btn" auront un texte blanc.
-   ========================================================== */
+
 
 
 /* ----------------------------------------------------------
@@ -110,8 +103,7 @@ a { color: var(--accent); }
 /* aria-current="page" est ajouté par le JavaScript sur la page affichée */
 .nav a[aria-current="page"] { background: var(--accent-doux); color: var(--accent); font-weight: 700; }
 
-/* Bouton lune (thème clair / sombre) : un rond de 40px */
-.icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--trait); background: var(--carte); color: var(--texte); cursor: pointer; }
+
 
 
 /* ----------------------------------------------------------
@@ -246,7 +238,7 @@ main { padding-block: 20px 48px; }
 
 /* Cartes d'expériences */
 .job { padding: 18px 20px; }
-.job + .job { margin-top: 12px; }            /* espace entre deux cartes qui se suivent */
+.job + .job { margin-top: 12px; }   /* espace entre deux cartes qui se suivent */
 .job h4 { font-size: 1.05rem; line-height: 1.35; }
 .job .when { font-size: .82rem; font-weight: 600; letter-spacing: .06em; color: var(--gris); margin: 2px 0 8px; }
 
@@ -426,10 +418,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <a class="btn" href="#cv">Découvrir mon parcours</a>
           <a class="btn ghost" href="#contact">Me contacter</a>
         </div>
-        <p class="pill"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Stage recherché du 31 mai au 30 juin 2027</p>
+        <p class="pill"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Stage recherché du 31 mai au 25 juin 2027</p>
       </div>
       <div class="portrait">
-        <img src="photo.jpg" alt="Portrait de Tess Tosello-Lizana" width="410" height="615">
+        <img src="assets/photo.jpg" alt="Portrait de Tess Tosello-Lizana" width="410" height="615">
       </div>
     </div>
 
@@ -451,18 +443,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="view" id="cv" hidden aria-label="CV">
     <div class="view-head">
       <div><p class="eyebrow">Curriculum vitae</p><h2>Mon parcours</h2></div>
-      <!-- data-pdf : nom du fichier proposé au téléchargement (utilisé par le JavaScript) -->
-      <a class="btn" href="CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
+      <!-- data-pdf : nom du fichier proposé au téléchargement  -->
+      <a class="btn" href="assets/CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger mon CV (PDF)
       </a>
     </div>
 
     <!-- Carte d'identité : photo + coordonnées -->
     <div class="cv-id rise">
-      <img src="photo.jpg" alt="" width="112" height="150">
+      <img src="assets/photo.jpg" alt="" width="112" height="150">
       <div>
         <h3>Tess Tosello-Lizana</h3>
-        <p class="role">Stage en informatique du 31 mai au 30 juin 2027</p>
+        <p class="role">Stage en informatique du 31 mai au 25 juin 2027</p>
         <ul class="facts">
           <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>18 ans</li>
           <li><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Longueau</li>
@@ -529,6 +521,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div>
           <h3 class="blk"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Compétences</h3>
           <ul class="chips">
+            <!-- style=--i:x affiche la pastille. Le css lit la class "chips"-->
             <li style="--i:1"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Programmation</li>
             <li style="--i:2"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Travail d’équipe</li>
             <li style="--i:3"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg>Développement</li>
@@ -563,16 +556,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <article class="paper" role="tabpanel" id="panel-fr" aria-labelledby="tab-fr" lang="fr">
       <header><strong>Tess Tosello-Lizana</strong><span>Longueau · 06 51 46 23 92 · tosellolizanatess@gmail.com</span></header>
       <p class="date">Longueau, le 10 novembre 2026</p>
-      <p class="subject">Objet : candidature pour un stage en informatique, du 31 mai au 30 juin 2027</p>
+      <p class="subject">Objet : candidature pour un stage en informatique, du 31 mai au 25 juin 2027</p>
       <p>Madame, Monsieur,</p>
-      <p>Étudiante en première année de BTS Services informatiques aux organisations (SIO) au lycée Saint-Rémi d’Amiens, je recherche un stage en informatique du 31 mai au 30 juin 2027. Je vous propose de rejoindre votre équipe pendant un mois pour découvrir le métier en situation réelle.</p>
+      <p>Étudiante en première année de BTS Services informatiques aux organisations (SIO) au lycée Saint-Rémi d’Amiens, je recherche un stage en informatique du 31 mai au 25 juin 2027. Je vous propose de rejoindre votre équipe pendant un mois pour découvrir le métier en situation réelle.</p>
       <p>Mon parcours associe l’informatique et la relation client. Après un baccalauréat STI2D au lycée Ferdinand Buisson de Voiron, je prépare à distance, avec le CNED, un BTS Négociation et digitalisation de la relation client, en parallèle de mon BTS SIO. En dehors des cours, j’ai suivi la formation « Créez votre site web avec HTML5 et CSS3 » d’OpenClassrooms et j’ai conçu mon portfolio en ligne, où vous retrouverez mon CV, mes travaux pratiques et mes projets.</p>
       <p>Mon stage de deux mois chez Ambelys m’a appris à gérer la relation client et à organiser des actions commerciales. Au conseil de vie lycéenne, j’ai créé et publié du contenu sur les réseaux, organisé des événements et participé à la gestion des budgets. Ces expériences m’ont donné le sens de l’écoute, de l’organisation et du travail en équipe, des qualités utiles pour comprendre les besoins des utilisateurs et y répondre par des solutions informatiques adaptées.</p>
       <p>Je souhaite mettre ces qualités au service de votre entreprise et progresser auprès de professionnels, notamment en programmation et en développement. Je m’engage à être rigoureuse, curieuse et investie dans les missions que vous me confierez.</p>
       <p>Je reste à votre disposition pour un entretien afin de vous exposer ma motivation. Dans l’attente de votre réponse, je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</p>
       <p class="signoff">Tess Tosello-Lizana</p>
       <div class="paper-actions">
-        <a class="btn" href="Lettre-motivation-FR.pdf" target="_blank" rel="noopener" data-pdf="Lettre-motivation-FR.pdf">
+        <a class="btn" href="assets/Lettre-motivation-FR.pdf" target="_blank" rel="noopener" data-pdf="Lettre-motivation-FR.pdf">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger la lettre (PDF)
         </a>
       </div>
@@ -582,9 +575,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <article class="paper" role="tabpanel" id="panel-en" aria-labelledby="tab-en" lang="en" hidden>
       <header><strong>Tess Tosello-Lizana</strong><span>Longueau, France · +33 6 51 46 23 92 · tosellolizanatess@gmail.com</span></header>
       <p class="date">Longueau, France, 10 November 2026</p>
-      <p class="subject">Subject: application for an IT internship, 31 May to 30 June 2027</p>
+      <p class="subject">Subject: application for an IT internship, 31 May to 25 June 2027</p>
       <p>Dear Sir or Madam,</p>
-      <p>I am a first-year student in the BTS SIO (IT Services for Organisations) at Lycée Saint-Rémi in Amiens, France, and I am looking for an IT internship from 31 May to 30 June 2027. I would be glad to join your team for a month and learn the profession in a real working environment.</p>
+      <p>I am a first-year student in the BTS SIO (IT Services for Organisations) at Lycée Saint-Rémi in Amiens, France, and I am looking for an IT internship from 31 May to 25 June 2027. I would be glad to join your team for a month and learn the profession in a real working environment.</p>
       <p>My background combines IT and customer relations. After a STI2D technological baccalaureate at Lycée Ferdinand Buisson in Voiron, I am preparing a BTS in Sales Negotiation and Digitalisation of Customer Relations by distance learning (CNED), alongside my BTS SIO. Outside class, I completed the OpenClassrooms course “Create your website with HTML5 and CSS3” and designed my online portfolio, where you can find my CV, practical assignments and projects.</p>
       <p>During a two-month internship at Ambelys, I handled customer relations and organised sales actions. As a member of my school’s student life council, I created and published social media content, organised events and helped manage budgets. These experiences developed my listening skills, organisation and teamwork, which help me understand users’ needs and respond with suitable IT solutions.</p>
       <p>I would like to put these qualities at your company’s service and keep learning from professionals, especially in programming and development. I will bring rigour, curiosity and commitment to the tasks you entrust to me.</p>
@@ -592,7 +585,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p>Yours faithfully,</p>
       <p class="signoff">Tess Tosello-Lizana</p>
       <div class="paper-actions">
-        <a class="btn" href="Cover-letter-EN.pdf" target="_blank" rel="noopener" data-pdf="Cover-letter-EN.pdf">
+        <a class="btn" href="assets/Cover-letter-EN.pdf" target="_blank" rel="noopener" data-pdf="Cover-letter-EN.pdf">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download the letter (PDF)
         </a>
       </div>
@@ -654,22 +647,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <!-- Les blocs "A suivre" ci-dessous sont des modèles à compléter -->
       <details class="item">
         <summary>
-          <h3>A Suivre </h3>
+          <h3>Routage  </h3>
           <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          <!--<div class="tags"><span class="tag hl">1re année</span><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">GPO</span></div>-->
+          <div class="tags"><span class="tag hl">1re année</span><span class="tag">Cisco Packet Tracer</span><span class="tag">Adressage IPv4</span>
         </summary>
         <div class="body">
-          <div><h4>Objectif</h4><p>...</p></div>
+          <div><h4>Objectif</h4><p>Mettre en place le routage entre plusieurs réseaux IP afin que des machines situées dans des sous-réseaux différents puissent communiquer entre elles, en configurant des routeurs et en vérifiant la connectivité de bout en bout. </p></div>
           <div><h4>Ma contribution, étape par étape</h4>
-            <!--<ol class="steps">
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-            </ol>-->
+            <ol class="steps">
+              <li>Analyse du schéma réseau et élaboration du plan d'adressage IP (adresses, masques, passerelles) pour chaque sous-réseau.</li>
+              <li>Configuration des interfaces des routeurs et des postes (adresses IP, masques, passerelle par défaut), puis activation des interfaces.</li>
+              <li>Mise en place du routage : ajout des routes statiques ou configuration d'un protocole de routage dynamique (RIP, OSPF) sur les routeurs.</li>
+              <li>Vérification et dépannage : tests avec ping et traceroute, consultation de la table de routage (show ip route), correction des erreurs éventuelles.</li>
+              
+            </ol>
           </div>
-          <div><h4>Ce que j’en retiens</h4><p>A compléter</p></div>
+          <div><h4>Ce que j’en retiens</h4><p>J'ai compris que le routage permet à des machines situées dans des réseaux différents de communiquer grâce à des routeurs, qui choisissent le chemin à suivre en consultant leur table de routage.</p></div>
         </div>
       </details>
 
@@ -743,7 +736,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <li>Choisir une identité visuelle : couleurs, étoiles et forme en arche repris de mon CV.</li>
               <li>Transformer mon CV PDF en page HTML animée en CSS.</li>
               <li>Rédiger les lettres de motivation en français et en anglais, puis les exporter en PDF.</li>
-              <li>Rendre le site lisible sur mobile et proposer un thème clair et un thème sombre.</li>
+              <li>Rendre le site lisible sur mobile.</li>
               <li>Tester les liens et les téléchargements avant la mise en ligne.</li>
             </ol>
           </div>
@@ -752,25 +745,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
       <details class="item">
         <summary>
-          <h3>A suivre</h3>
+          <h3>Cahier de culture </h3>
           <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           <!-- <div class="tags"><span class="tag hl">Parcours OpenClassrooms</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Flexbox</span></div>-->
         </summary>
         <div class="body">
           <div class="cols">
-            <div><h4>Contexte</h4><p>A compléter</p></div>
-            <div><h4>Mon rôle</h4><p>A compléter</p></div>
+            <div><h4>Contexte</h4><p> Je voulais aprendre plus de chose sur le long therme donc j'ai crée un site avec des fiches de culture </p></div>
+            <div><h4>Mon rôle</h4><p>J'ai crée de A à Z le site </p></div>
           </div>
           <div><h4>Étapes</h4>
-            <!--<ol class="steps">
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-              <li>A compléter</li>
-            </ol>-->
+           <ol class="steps">
+              <li>Definire les sujets sur lesquelle je veux m'améliorer </li>
+              <li>Créer les catégories </li>
+              <li>Faire le code </li>
+              <li>Verifier qu'il fonctionne </li>
+            </ol>
+            <a href="file:///Users/tesstosello-lizana/Desktop/CV/portfolio-tess-tosello-lizana-2/assets/cahier-de-culture.html" class="carte-lien">cahier de culture</a>
           </div>
+
         </div>
       </details>
 
@@ -810,28 +803,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
     <!-- Thème 1 -->
     <article class="theme">
-      <h3>A suivre</h3>
-      <p class="why">A compléter</p>
+      <h3>Comment l'intelligence artificielle va influencer nos vie  </h3>
       <div class="grid">
         <div>
           <h4>Résultats obtenus</h4>
           <ul class="dots">
-            <li>A compléter</li>
-            <li>A compléter</li>
-            <li>A compléter</li>
+            <li>L'IA apporte de réelles opportunités : meilleurs soins de santé, transports plus sûrs, accès facilité à l'information et à l'éducation, tâches dangereuses confiées à des robots, gains de productivité pour les entreprises. Le dossier du CNRS cite aussi l'aide au diagnostic médical, la traduction automatique et la voiture autonome.</li>
+            <li>Elle comporte aussi des risques : biais et discriminations, atteintes à la vie privée (reconnaissance faciale, profilage), deepfakes et désinformation, question de la responsabilité en cas de dommage. L'Union européenne a donc adopté une loi sur l'IA pour encadrer son usage.</li>
+            <li>Elle transforme déjà le monde du travail : en 2026, un cadre sur deux utilise l'IA au moins une fois par semaine (contre 35 % un an plus tôt), et 4 entreprises sur 10 ont mis des outils d'IA à disposition de leurs salariés. Les métiers vont surtout évoluer, mais certains emplois sont menacés et la formation devient essentielle.</li>
           </ul>
         </div>
         <div>
           <h4>Sources suivies</h4>
           <ul class="dots src">
-            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
-            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
-            <li><a href="A compléter" target="_blank" rel="noopener">A compléter</a>, A compléter</li>
+            <li><a href="https://lejournal.cnrs.fr/dossiers/comment-lintelligence-artificielle-va-changer-nos-vies" target="_blank" rel="noopener">Comment l’intelligence artificielle va changer nos vies</a>
+            <li><a href="https://www.europarl.europa.eu/topics/fr/article/20200918STO87404/intelligence-artificielle-opportunites-et-risques" target="_blank" rel="noopener">Intelligence artificielle : opportunités et risques</a>
+            <li><a href="https://www.apec.fr/tendances-emploi-cadre/evolution-des-metiers-et-competences/la-banalisation-de-l-intelligence-artificielle-va-fortement-impacter-les-cadres.html?at_medium=sl&at_platform=google&at_campaign=etudes_apec&at_creation=etudes-dsa&at_variant=&at_network=g&at_term=&gad_source=1&gad_campaignid=24432579970&gbraid=0AAAAAD_P-vZSs3wE7fyLX5imjN3CrNGFb&gclid=CjwKCAiA8t7YBhB2EiwAzCSaBIfaz9LnT-EyBmFfOfhDASLdhM7cRJm3bhaCikhz1GEEQyqsnvHVRhoCCuQQAvD_BwE" target="_blank" rel="noopener">La banalisation de l'intelligence artificielle va fortement impacter les cadres</a>
           </ul>
         </div>
       </div>
       <div class="analyse"><h4>Mon analyse</h4>
-        <p>A compléter</p>
+        <p>L'IA est déjà présente dans notre quotidien et son influence va continuer de grandir. Les trois sources se complètent : le CNRS montre l'étendue des domaines concernés (santé, transport, justice, art, travail), le Parlement européen présente à la fois les avantages et les dangers, et l'Apec confirme avec des chiffres que l'IA se banalise dans le monde professionnel. J'en retiens que l'IA est un outil puissant dont les effets dépendent de la façon dont on l'utilise. Elle peut faciliter la vie, soigner et faire gagner du temps, mais elle pose des problèmes de confiance, d'éthique, de protection des données et d'emploi. Il faut donc l'encadrer par des règles, comme le fait l'Union européenne, et apprendre à s'en servir pour s'adapter plutôt que la subir.</p>
       </div>
     </article>
 
@@ -868,7 +860,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="view-head">
       <div><p class="eyebrow">Parlons-en</p><h2>Me contacter</h2></div>
     </div>
-    <p class="lead">Je cherche un stage en informatique du 31 mai au 25 juin 2027. Écrivez-moi ou appelez-moi, je serai ravie d’en discuter.</p>
+    <p class="note"><svg class="spark" aria-hidden="true"><use href="#spark"/></svg><span>Je cherche un stage en informatique du 31 mai au 25 juin 2027. Écrivez-moi ou appelez-moi, je serai ravie d’en discuter.</span></p>
+
 
     <div class="contact">
       <div class="card rise" style="--i:1">
@@ -901,7 +894,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
 
     <div class="cta">
-      <a class="btn" href="CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
+      <a class="btn" href="assets/CV-Tess-Tosello-Lizana.pdf" target="_blank" rel="noopener" data-pdf="CV-Tess-Tosello-Lizana.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger mon CV (PDF)
       </a>
       <a class="btn ghost" href="#lettre">Lire ma lettre de motivation</a>
@@ -921,92 +914,105 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <script>
 
-(function () {
+// Fonction anonyme qui s'exécute toute seule : elle évite que nos variables se mélangent avec d'autres scripts
+(function () {                                                        // début de cette fonction
 
-  /* On récupère les éléments de la page dont on a besoin */
-  var pages = Array.prototype.slice.call(document.querySelectorAll('.view'));   // les 7 sections
-  var liens = Array.prototype.slice.call(document.querySelectorAll('.nav a'));  // les liens du menu
-  var toastEl = document.getElementById('toast');                                // la bulle de message
+  /* ===== 0. PRÉPARATION : on récupère les éléments de la page ===== */
+
+  // querySelectorAll trouve tous les éléments de classe "view" (les 7 pages) ; slice.call les transforme en vrai tableau
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  // Même chose pour tous les liens <a> du menu (classe "nav")
+  var liens = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  // getElementById trouve l'unique élément qui a l'id "toast" (la petite bulle de message)
+  var toastEl = document.getElementById('toast');
+  // Variable vide pour l'instant : elle gardera le numéro du minuteur de la bulle
   var toastTimer;
 
-  /* Affiche la bulle pendant 2,2 secondes quand on appuit sur copier dans contact, puis la cache  */
+
+  /* ===== BULLE DE MESSAGE ===== */
+
+  // Fonction qui affiche le texte reçu en paramètre (message) dans la bulle
   function toast(message) {
-    toastEl.textContent = message;
-    toastEl.classList.add('on');                       // .on la rend visible (voir le CSS)
-    clearTimeout(toastTimer);
+    toastEl.textContent = message;                                    // écrit le texte dans la bulle
+    toastEl.classList.add('on');                                      // ajoute la classe "on" : le CSS rend la bulle visible
+    clearTimeout(toastTimer);                                         // annule l'ancien minuteur (si on clique plusieurs fois)
+    // setTimeout exécute le code plus tard : ici on retire "on" après 2200 ms (2,2 secondes)
     toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2200);
-  }
+  }                                                                   // fin de la fonction toast
 
 
-  /* ----- 1. NAVIGATION ENTRE LES PAGES -----
-     Quand on clique sur un lien comme href="#cv", l'adresse devient ...#cv.
-     On lit cette partie (location.hash), on affiche la section qui a
-     cet id et on cache toutes les autres. */
-  function afficherPage() {
-    var id = (location.hash || '#accueil').slice(1);                 // "#cv" devient "cv"
-    if (!pages.some(function (p) { return p.id === id; })) id = 'accueil';   // id inconnu : accueil
+  /* ===== 1. NAVIGATION ENTRE LES PAGES ===== */
 
-    pages.forEach(function (p) { p.hidden = (p.id !== id); });       // cache toutes sauf la bonne
-    liens.forEach(function (a) {                                      // met en couleur le lien actif
+  function afficherPage() {                                           // fonction qui montre la bonne page
+    // location.hash = la fin de l'adresse (ex : "#cv") ; si vide, on prend "#accueil" ; slice(1) enlève le "#"
+    var id = (location.hash || '#accueil').slice(1);
+    // some() demande : "est-ce qu'au moins une page a cet id ?" ; le ! veut dire "non" -> alors accueil
+    if (!pages.some(function (p) { return p.id === id; })) id = 'accueil';
+
+    // Pour chaque page : hidden = vrai si son id est différent, donc seule la bonne page reste visible
+    pages.forEach(function (p) { p.hidden = (p.id !== id); });
+    liens.forEach(function (a) {                                      // pour chaque lien du menu
+      // si le lien pointe vers la page affichée, on le marque (le CSS le met en violet)
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    window.scrollTo(0, 0);                                            // remonte en haut de la page
-  }
-  window.addEventListener('hashchange', afficherPage);   // se relance à chaque changement de lien
-  afficherPage();                                         // et une fois au chargement
+      else a.removeAttribute('aria-current');                         // sinon on enlève la marque
+    });                                                               // fin de la boucle sur les liens
+    window.scrollTo(0, 0);                                            // remonte tout en haut de la page
+  }                                                                   // fin de la fonction afficherPage
+  window.addEventListener('hashchange', afficherPage);                // quand le "#..." de l'adresse change, on relance la fonction
+  afficherPage();                                                     // on la lance aussi une fois à l'ouverture du site
 
 
-  
+  /* ===== 2. ONGLETS FRANÇAIS / ENGLISH ===== */
 
-
-  /* ----- 3. ONGLETS FRANÇAIS / ENGLISH -----
-     Cliquer sur un onglet : il devient "sélectionné",
-     la lettre s'affiche, l'autre est cachée . */
+  // Récupère les deux boutons qui ont l'attribut role="tab", sous forme de tableau
   var onglets = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
 
-  function choisirOnglet(onglet) {
-    onglets.forEach(function (b) {
-      var actif = (b === onglet);
-      b.setAttribute('aria-selected', actif ? 'true' : 'false');
-      b.tabIndex = actif ? 0 : -1;
+  function choisirOnglet(onglet) {                                    // reçoit l'onglet à activer
+    onglets.forEach(function (b) {                                    // on passe sur chaque bouton (b)
+      var actif = (b === onglet);                                     // vrai si c'est le bouton choisi, sinon faux
+      b.setAttribute('aria-selected', actif ? 'true' : 'false');      // "condition ? si vrai : si faux" ; le CSS colore l'onglet actif
+      b.tabIndex = actif ? 0 : -1;                                    // 0 = accessible avec la touche Tab ; -1 = sauté
+      // aria-controls donne l'id de la lettre liée au bouton : on la cache si le bouton n'est pas actif
       document.getElementById(b.getAttribute('aria-controls')).hidden = !actif;
-    });
-  }
-  onglets.forEach(function (b, i) {
-    b.addEventListener('click', function () { choisirOnglet(b); });
-    b.addEventListener('keydown', function (e) {        // flèches gauche/droite au clavier
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    });                                                               // fin de la boucle
+  }                                                                   // fin de la fonction choisirOnglet
+
+  onglets.forEach(function (b, i) {                                   // pour chaque bouton (b) et sa position (i : 0 ou 1)
+    b.addEventListener('click', function () { choisirOnglet(b); });   // au clic, on active ce bouton
+    b.addEventListener('keydown', function (e) {                      // quand on appuie sur une touche ; e = l'événement
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {          // seulement flèche droite OU flèche gauche
+        // calcule la position de l'onglet voisin ; % (reste de la division) permet de revenir au début après le dernier
         var voisin = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length];
-        choisirOnglet(voisin);
-        voisin.focus();
-      }
-    });
-  });
+        choisirOnglet(voisin);                                        // active l'onglet voisin
+        voisin.focus();                                               // place le curseur clavier dessus
+      }                                                               // fin du if
+    });                                                               // fin de l'écoute du clavier
+  });                                                                 // fin de la boucle sur les onglets
 
 
+  /* ===== 3. BOUTONS "COPIER" (page Contact) ===== */
 
-
-  /* ----- 5. BOUTONS "COPIER" (page Contact) ----- */
+  // Pour chaque élément qui a l'attribut data-copy (les boutons "Copier")
   Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (b) {
-    b.addEventListener('click', function () {
-      var el = document.getElementById(b.getAttribute('data-copy'));
-      var texte = el.textContent.trim();
+    b.addEventListener('click', function () {                         // quand on clique sur le bouton
+      var el = document.getElementById(b.getAttribute('data-copy'));  // l'élément à copier (v-mail ou v-tel)
+      var texte = el.textContent.trim();                              // son texte, sans les espaces au début et à la fin
 
-      function selectionner() {
-        try {
-          var zone = document.createRange(); zone.selectNodeContents(el);
-          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(zone);
-          toast('Texte sélectionné, copiez-le');
-        } catch (e) {}
-      }
-      try {
+      function selectionner() {                                       // plan B si la copie automatique échoue
+        try {                                                         // on essaie...
+          var zone = document.createRange(); zone.selectNodeContents(el);              // crée une zone autour du texte
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(zone); // vide l'ancienne sélection puis surligne la zone
+          toast('Texte sélectionné, copiez-le');                      // demande à la personne de copier elle-même
+        } catch (e) {}                                                // en cas d'erreur, on ne fait rien
+      }                                                               // fin de selectionner
+      try {                                                           // on essaie la copie automatique
+        // writeText copie dans le presse-papiers ; then : si ça marche -> "Copié", sinon -> plan B
         navigator.clipboard.writeText(texte).then(function () { toast('Copié'); }, selectionner);
-      } catch (e) { selectionner(); }
-    });
-  });
+      } catch (e) { selectionner(); }                                 // si le navigateur ne connaît pas cette fonction -> plan B
+    });                                                               // fin du clic
+  });                                                                 // fin de la boucle sur les boutons
 
-})();
+})();                                                                 // fin de la fonction principale ; les () la lancent tout de suite
 </script>
 </body>
 </html>
